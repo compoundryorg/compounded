@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compoundry — Financial Literacy for Students</title>
+<meta name="description" content="Free financial literacy courses, articles and games for students in India. Learn about money, saving, budgeting and investing — in English and Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16241D;
+  --green:#0E6B45;
+  --green-dark:#0A4F33;
+  --green-soft:#E7F3EC;
+  --marigold:#F5A31C;
+  --marigold-soft:#FDF1DA;
+  --paper:#FFFFFF;
+  --mist:#F6F8F7;
+  --line:#E2E8E4;
+  --muted:#5B6B62;
+  --red:#C94F3D;
+  --radius:14px;
+  --shadow:0 2px 10px rgba(22,36,29,.07);
+  --font-display:'Baloo 2', 'Mukta', sans-serif;
+  --font-body:'Mukta', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.2}
+button{font-family:var(--font-body);cursor:pointer;font-size:1rem}
+a{color:var(--green)}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;background:none;border:none}
+.logo .coin{width:30px;height:30px;border-radius:50%;background:var(--marigold);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.nav-links{display:flex;gap:.25rem;margin-left:auto;flex-wrap:wrap}
+.nav-links button{background:none;border:none;padding:.45rem .8rem;border-radius:999px;font-weight:600;color:var(--muted)}
+.nav-links button:hover{background:var(--mist);color:var(--ink)}
+.nav-links button.active{background:var(--green-soft);color:var(--green-dark)}
+.lang-toggle{display:flex;border:2px solid var(--green);border-radius:999px;overflow:hidden;margin-left:.5rem}
+.lang-toggle button{border:none;background:none;padding:.3rem .7rem;font-weight:700;color:var(--green)}
+.lang-toggle button.active{background:var(--green);color:#fff}
+
+/* ---------- LAYOUT ---------- */
+.page{display:none;animation:fadein .25s ease}
+.page.visible{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{max-width:1080px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.section-title{font-size:1.9rem;margin:.5rem 0 .25rem;color:var(--green-dark)}
+.section-sub{color:var(--muted);margin-bottom:1.5rem;max-width:640px}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(180deg,var(--green-soft),var(--paper) 85%);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1080px;margin:0 auto;padding:3rem 1rem 2.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);color:var(--green-dark)}
+.hero h1 .gold{color:var(--marigold)}
+.hero p{margin:.75rem 0 1.25rem;color:var(--muted);font-size:1.1rem;max-width:480px}
+.btn{display:inline-block;border:none;border-radius:999px;padding:.7rem 1.5rem;font-weight:700;font-size:1.05rem;text-decoration:none}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-dark)}
+.btn-primary:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--green-dark)}
+.btn-secondary{background:var(--marigold-soft);color:#9a6406;margin-left:.5rem}
+.compound-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;text-align:center}
+.compound-card .label{font-size:.95rem;color:var(--muted)}
+.compound-card .big{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--green-dark)}
+.compound-card .years{font-size:.9rem;color:var(--marigold);font-weight:700}
+.curve{width:100%;height:auto;margin-top:.5rem}
+
+/* ---------- CARDS / GRIDS ---------- */
+.grid{display:grid;gap:1rem}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+.card h3{margin-bottom:.35rem}
+.card .meta{font-size:.85rem;color:var(--muted)}
+.card.clickable{cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;border-left:5px solid var(--green)}
+.card.clickable:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(22,36,29,.12)}
+.badge{display:inline-block;background:var(--green-soft);color:var(--green-dark);font-size:.78rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;margin-bottom:.5rem}
+.badge.gold{background:var(--marigold-soft);color:#9a6406}
+.progress-bar{height:8px;background:var(--mist);border-radius:99px;overflow:hidden;margin-top:.75rem}
+.progress-bar div{height:100%;background:var(--marigold);border-radius:99px;transition:width .3s ease}
+
+/* ---------- LESSON VIEW ---------- */
+.lesson-wrap{max-width:720px;margin:0 auto}
+.back-link{background:none;border:none;color:var(--green);font-weight:700;padding:.25rem 0;margin-bottom:1rem;display:inline-flex;align-items:center;gap:.3rem}
+.lesson-body h3{margin:1.25rem 0 .4rem;color:var(--green-dark)}
+.lesson-body p{margin-bottom:.85rem}
+.lesson-body ul{margin:0 0 .85rem 1.4rem}
+.lesson-body li{margin-bottom:.35rem}
+.tip{background:var(--marigold-soft);border-left:5px solid var(--marigold);border-radius:8px;padding:.8rem 1rem;margin:1rem 0;font-size:.98rem}
+.lesson-nav{display:flex;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.pill-list{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.pill-item{display:flex;align-items:center;gap:.75rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;text-align:left;width:100%}
+.pill-item:hover{border-color:var(--green)}
+.pill-item .num{width:32px;height:32px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pill-item.done .num{background:var(--green);color:#fff}
+.pill-item .check{margin-left:auto;color:var(--green);font-weight:800}
+
+/* ---------- QUIZ ---------- */
+.quiz-q{font-weight:700;font-size:1.1rem;margin:1rem 0 .6rem}
+.quiz-opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.7rem 1rem;margin-bottom:.5rem}
+.quiz-opt:hover{border-color:var(--green)}
+.quiz-opt.correct{border-color:var(--green);background:var(--green-soft)}
+.quiz-opt.wrong{border-color:var(--red);background:#FBEAE7}
+.quiz-feedback{font-weight:700;margin:.5rem 0 1rem}
+.quiz-feedback.good{color:var(--green-dark)}
+.quiz-feedback.bad{color:var(--red)}
+.score-banner{background:var(--green-soft);border-radius:var(--radius);padding:1.25rem;text-align:center;margin-top:1rem}
+.score-banner .big{font-size:2rem;font-family:var(--font-display);font-weight:800;color:var(--green-dark)}
+
+/* ---------- GAMES ---------- */
+.game-stats{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;min-width:120px}
+.stat .label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.stat .value{font-family:var(--font-display);font-weight:800;font-size:1.3rem;color:var(--green-dark)}
+.stat .value.up{color:var(--green)}
+.stat .value.down{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);font-size:.95rem}
+th{background:var(--green-soft);color:var(--green-dark);text-align:left;padding:.6rem .7rem;font-family:var(--font-display)}
+td{padding:.6rem .7rem;border-top:1px solid var(--line)}
+td .small-btn{border:none;border-radius:8px;padding:.3rem .7rem;font-weight:700;font-size:.85rem}
+.buy-btn{background:var(--green);color:#fff}
+.sell-btn{background:var(--marigold-soft);color:#9a6406;margin-left:.3rem}
+.small-btn:disabled{opacity:.4;cursor:not-allowed}
+.news-box{background:var(--marigold-soft);border-radius:12px;padding:.7rem 1rem;margin:.75rem 0;font-size:.95rem;border-left:5px solid var(--marigold)}
+.delta{font-size:.82rem;font-weight:700}
+.delta.up{color:var(--green)}
+.delta.down{color:var(--red)}
+.choice-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);max-width:640px}
+.choice-card h3{color:var(--green-dark);margin-bottom:.5rem}
+.choice-btn{display:block;width:100%;text-align:left;background:var(--mist);border:2px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin-top:.6rem;font-weight:600}
+.choice-btn:hover{border-color:var(--green);background:var(--green-soft)}
+.meter{display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:700}
+.game-over{background:var(--green-soft);border-radius:var(--radius);padding:1.5rem;text-align:center;max-width:640px}
+.game-over h3{font-size:1.6rem;color:var(--green-dark)}
+
+/* ---------- ARTICLES ---------- */
+.article-body{max-width:720px;margin:0 auto}
+.article-body h2{color:var(--green-dark);margin-bottom:.25rem}
+.article-body .meta{color:var(--muted);font-size:.9rem;margin-bottom:1.25rem}
+.article-body p{margin-bottom:.9rem}
+.article-body h3{margin:1.25rem 0 .4rem;color:var(--green-dark)}
+.article-body ul,.article-body ol{margin:0 0 .9rem 1.4rem}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--green-dark);color:#CFE5D8;padding:2rem 1rem;text-align:center;font-size:.92rem}
+footer .foot-logo{font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:#fff}
+
+@media (max-width:760px){
+  .hero-inner{grid-template-columns:1fr;padding-top:2rem}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  body{font-size:16px}
+  .nav-links{order:3;width:100%;justify-content:flex-start;overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="logo" onclick="showPage('home')"><span class="coin">₹</span> Compoundry</button>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="langEn" onclick="setLang('en')" class="active">EN</button>
+      <button id="langHi" onclick="setLang('hi')">हिं</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1 data-t="heroTitle"></h1>
+        <p data-t="heroSub"></p>
+        <button class="btn btn-primary" onclick="showPage('courses')" data-t="startLearning"></button>
+        <button class="btn btn-secondary" onclick="showPage('games')" data-t="playGames"></button>
+      </div>
+      <div class="compound-card">
+        <div class="label" data-t="compoundLabel"></div>
+        <div class="big" id="compoundCounter">₹0</div>
+        <div class="years" id="compoundYears"></div>
+        <svg class="curve" viewBox="0 0 300 100" aria-hidden="true">
+          <path d="M5 95 Q 120 92 190 70 T 295 8" fill="none" stroke="#0E6B45" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="295" cy="8" r="6" fill="#F5A31C"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2 class="section-title" data-t="whatYouLearn"></h2>
+    <p class="section-sub" data-t="whatYouLearnSub"></p>
+    <div class="grid grid-3" id="homeCards"></div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<div class="page" id="page-courses">
+  <div class="wrap">
+    <div id="coursesHome">
+      <h2 class="section-title" data-t="coursesTitle"></h2>
+      <p class="section-sub" data-t="coursesSub"></p>
+      <div class="grid grid-2" id="moduleGrid"></div>
+    </div>
+    <div id="moduleView" style="display:none"></div>
+    <div id="lessonView" style="display:none" class="lesson-wrap"></div>
+  </div>
+</div>
+
+<!-- ARTICLES -->
+<div class="page" id="page-articles">
+  <div class="wrap">
+    <div id="articlesHome">
+      <h2 class="section-title" data-t="articlesTitle"></h2>
+      <p class="section-sub" data-t="articlesSub"></p>
+      <div class="grid grid-2" id="articleGrid"></div>
+    </div>
+    <div id="articleView" style="display:none" class="article-body"></div>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div class="page" id="page-games">
+  <div class="wrap">
+    <div id="gamesHome">
+      <h2 class="section-title" data-t="gamesTitle"></h2>
+      <p class="section-sub" data-t="gamesSub"></p>
+      <div class="grid grid-2" id="gameGrid"></div>
+    </div>
+    <div id="stockGame" style="display:none"></div>
+    <div id="budgetGame" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="wrap">
+    <div class="article-body">
+      <h2 class="section-title" data-t="aboutTitle"></h2>
+      <div id="aboutBody"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-logo">₹ Compoundry</div>
+  <div data-t="footerLine"></div>
+</footer>
+
+<script>
+/* =====================================================
+   COMPOUNDRY — ALL CONTENT LIVES HERE.
+   To edit text: change it below, save, re-upload. Done!
+   Every item has "en" (English) and "hi" (Hindi).
+   ===================================================== */
+
+const UI = {
+  en: {
+    navHome:"Home", navCourses:"Courses", navArticles:"Articles", navGames:"Games", navAbout:"About",
+    heroTitle:'Small money today. <span class="gold">Big money</span> tomorrow.',
+    heroSub:"Free courses, articles and games that teach you how money really works — saving, banking, budgeting and investing. Made for students in India.",
+    startLearning:"Start Learning", playGames:"Play Games",
+    compoundLabel:"If you save just ₹10 every day…",
+    compoundYears:"in 10 years at 12% growth 📈",
+    whatYouLearn:"What you'll learn",
+    whatYouLearnSub:"Everything is free, in simple language, and works on any phone.",
+    coursesTitle:"Courses", coursesSub:"Start with Module 1 and work your way up. Each lesson takes about 5 minutes, and every module ends with a quiz.",
+    articlesTitle:"Articles", articlesSub:"Practical guides you can use in real life — today.",
+    gamesTitle:"Games", gamesSub:"Learning by doing. No real money — just real lessons.",
+    aboutTitle:"About Compoundry",
+    footerLine:"Free financial education for every student in India. Made with ❤️",
+    lessons:"lessons", quiz:"Quiz", takeQuiz:"Take the Quiz", back:"← Back",
+    backToCourses:"← All courses", backToModule:"← Back to module", backToArticles:"← All articles", backToGames:"← All games",
+    nextLesson:"Next lesson →", markDone:"✓ Mark as complete", completed:"Completed",
+    correct:"✓ Correct!", incorrect:"✗ Not quite.", yourScore:"Your score", retakeQuiz:"Try again", quizDone:"Module complete! 🎉",
+    minRead:"min read", playNow:"Play now",
+    day:"Day", cash:"Cash", portfolio:"Holdings value", total:"Total worth", nextDay:"Next Day →",
+    company:"Company", price:"Price", owned:"Owned", buy:"Buy", sell:"Sell",
+    stockIntro:"You have ₹10,000 of virtual money and 30 days. Buy low, sell high. Watch the news — it moves prices!",
+    stockEnd:"Market closed after 30 days!", startedWith:"You started with ₹10,000.", playAgain:"Play again",
+    week:"Week", savings:"Savings", happiness:"Happiness", goal:"Goal: save ₹400 by the end of the month, and keep happiness above 30!",
+    budgetIntro:"You get ₹200 pocket money every week for 4 weeks. Life will throw choices at you. Spend wisely!",
+    budgetWin:"🏆 You did it! You're a Pocket Money Hero!", budgetLose:"💸 Out of luck this time!",
+    finalSavings:"Final savings", finalHappiness:"Final happiness"
+  },
+  hi: {
+    navHome:"होम", navCourses:"कोर्स", navArticles:"लेख", navGames:"गेम्स", navAbout:"हमारे बारे में",
+    heroTitle:'आज का छोटा पैसा। कल का <span class="gold">बड़ा पैसा</span>।',
+    heroSub:"मुफ़्त कोर्स, लेख और गेम्स जो आपको सिखाएँगे कि पैसा असल में कैसे काम करता है — बचत, बैंकिंग, बजट और निवेश। भारत के छात्रों के लिए बनाया गया।",
+    startLearning:"सीखना शुरू करें", playGames:"गेम खेलें",
+    compoundLabel:"अगर आप रोज़ सिर्फ़ ₹10 बचाएँ…",
+    compoundYears:"10 साल में 12% ब्याज पर 📈",
+    whatYouLearn:"आप क्या सीखेंगे",
+    whatYouLearnSub:"सब कुछ मुफ़्त है, आसान भाषा में, और हर फ़ोन पर चलता है।",
+    coursesTitle:"कोर्स", coursesSub:"मॉड्यूल 1 से शुरू करें और आगे बढ़ें। हर पाठ लगभग 5 मिनट का है, और हर मॉड्यूल के अंत में एक क्विज़ है।",
+    articlesTitle:"लेख", articlesSub:"काम की गाइड जो आप असल ज़िंदगी में आज ही इस्तेमाल कर सकते हैं।",
+    gamesTitle:"गेम्स", gamesSub:"करके सीखो। असली पैसा नहीं — असली सबक!",
+    aboutTitle:"Compoundry के बारे में",
+    footerLine:"भारत के हर छात्र के लिए मुफ़्त वित्तीय शिक्षा। ❤️ से बनाया गया",
+    lessons:"पाठ", quiz:"क्विज़", takeQuiz:"क्विज़ शुरू करें", back:"← वापस",
+    backToCourses:"← सभी कोर्स", backToModule:"← मॉड्यूल पर वापस", backToArticles:"← सभी लेख", backToGames:"← सभी गेम्स",
+    nextLesson:"अगला पाठ →", markDone:"✓ पूरा हुआ", completed:"पूरा हुआ",
+    correct:"✓ सही!", incorrect:"✗ ग़लत जवाब।", yourScore:"आपका स्कोर", retakeQuiz:"फिर से कोशिश करें", quizDone:"मॉड्यूल पूरा! 🎉",
+    minRead:"मिनट", playNow:"खेलें",
+    day:"दिन", cash:"नक़द", portfolio:"शेयरों की कीमत", total:"कुल संपत्ति", nextDay:"अगला दिन →",
+    company:"कंपनी", price:"भाव", owned:"आपके पास", buy:"खरीदें", sell:"बेचें",
+    stockIntro:"आपके पास ₹10,000 का वर्चुअल पैसा है और 30 दिन। सस्ते में खरीदो, महँगे में बेचो। ख़बरों पर नज़र रखो — वे भाव बदलती हैं!",
+    stockEnd:"30 दिन बाद बाज़ार बंद!", startedWith:"आपने ₹10,000 से शुरुआत की थी।", playAgain:"फिर से खेलें",
+    week:"हफ़्ता", savings:"बचत", happiness:"खुशी", goal:"लक्ष्य: महीने के अंत तक ₹400 बचाओ, और खुशी 30 से ऊपर रखो!",
+    budgetIntro:"आपको 4 हफ़्तों तक हर हफ़्ते ₹200 जेबखर्च मिलेगा। ज़िंदगी आपके सामने फ़ैसले रखेगी। समझदारी से खर्च करो!",
+    budgetWin:"🏆 आपने कर दिखाया! आप पॉकेट मनी हीरो हैं!", budgetLose:"💸 इस बार बात नहीं बनी!",
+    finalSavings:"कुल बचत", finalHappiness:"कुल खुशी"
+  }
+};
+
+/* ============ COURSES ============ */
+const MODULES = [
+{
+  id:"m1", icon:"🪙",
+  title:{en:"Money Basics", hi:"पैसे की बुनियादी बातें"},
+  desc:{en:"What money is, needs vs wants, and how people earn.", hi:"पैसा क्या है, ज़रूरत बनाम इच्छा, और लोग कमाते कैसे हैं।"},
+  lessons:[
+    { title:{en:"What is money?", hi:"पैसा क्या है?"},
+      body:{
+      en:`<p>Long ago, people swapped things directly — a farmer traded rice for a fisherman's fish. This was called <b>barter</b>. But what if the fisherman didn't want rice? Trade got stuck.</p>
+<p>So humans invented <b>money</b>: something everyone agrees has value. In India today, that's the <b>Rupee (₹)</b>, issued by the Reserve Bank of India (RBI).</p>
+<h3>Money does 3 jobs</h3>
+<ul><li><b>Medium of exchange</b> — you can swap it for anything: food, books, bus tickets.</li>
+<li><b>Store of value</b> — you can keep it and use it later.</li>
+<li><b>Unit of account</b> — it lets us compare prices. A pen is ₹10, a notebook is ₹40.</li></ul>
+<div class="tip">💡 Money itself isn't good or bad. It's a <b>tool</b> — like a cricket bat. What matters is how you use it.</div>`,
+      hi:`<p>बहुत पहले, लोग चीज़ें सीधे बदलते थे — किसान चावल देकर मछुआरे से मछली लेता था। इसे <b>वस्तु-विनिमय (barter)</b> कहते हैं। पर अगर मछुआरे को चावल नहीं चाहिए? तो लेन-देन रुक जाता था।</p>
+<p>इसलिए इंसानों ने <b>पैसा</b> बनाया: ऐसी चीज़ जिसकी कीमत सब मानते हैं। आज भारत में वह है <b>रुपया (₹)</b>, जिसे भारतीय रिज़र्व बैंक (RBI) जारी करता है।</p>
+<h3>पैसे के 3 काम</h3>
+<ul><li><b>लेन-देन का माध्यम</b> — इससे आप कुछ भी ले सकते हैं: खाना, किताबें, बस का टिकट।</li>
+<li><b>मूल्य का भंडार</b> — आप इसे रखकर बाद में इस्तेमाल कर सकते हैं।</li>
+<li><b>कीमत नापने का तरीका</b> — इससे हम दाम की तुलना करते हैं। पेन ₹10 का, कॉपी ₹40 की।</li></ul>
+<div class="tip">💡 पैसा खुद अच्छा या बुरा नहीं होता। यह एक <b>औज़ार</b> है — क्रिकेट बैट की तरह। मायने रखता है कि आप इसे कैसे इस्तेमाल करते हैं।</div>`}},
+    { title:{en:"Needs vs Wants", hi:"ज़रूरत बनाम इच्छा"},
+      body:{
+      en:`<p>The most important money skill is telling apart two things:</p>
+<h3>Needs 🍚</h3><p>Things you <b>must have</b> to live and study: food, water, shelter, school books, bus fare to school.</p>
+<h3>Wants ✨</h3><p>Things that are <b>nice to have</b>: a new phone cover, chips from the canteen, movie tickets, branded shoes.</p>
+<p>Wants are not bad! Life should be fun. The trick is: <b>needs come first, wants come after</b>.</p>
+<div class="tip">💡 Quick test: before buying, ask "What happens if I don't buy this?" If the answer is "nothing much" — it's a want.</div>
+<p>People who confuse wants with needs often run out of money before the month ends. People who know the difference always have money for what truly matters.</p>`,
+      hi:`<p>पैसों की सबसे ज़रूरी समझ है दो चीज़ों में फ़र्क़ करना:</p>
+<h3>ज़रूरतें 🍚</h3><p>वे चीज़ें जो जीने और पढ़ने के लिए <b>चाहिए ही चाहिए</b>: खाना, पानी, घर, स्कूल की किताबें, स्कूल का किराया।</p>
+<h3>इच्छाएँ ✨</h3><p>वे चीज़ें जो <b>हों तो अच्छा है</b>: नया फ़ोन कवर, कैंटीन के चिप्स, फ़िल्म का टिकट, ब्रांडेड जूते।</p>
+<p>इच्छाएँ बुरी नहीं हैं! ज़िंदगी में मज़ा भी होना चाहिए। तरीक़ा यह है: <b>पहले ज़रूरतें, फिर इच्छाएँ</b>।</p>
+<div class="tip">💡 आसान टेस्ट: खरीदने से पहले पूछो "अगर मैं यह नहीं खरीदूँ तो क्या होगा?" अगर जवाब है "कुछ ख़ास नहीं" — तो यह इच्छा है।</div>
+<p>जो लोग इच्छा को ज़रूरत समझ लेते हैं, उनका पैसा महीना ख़त्म होने से पहले ख़त्म हो जाता है। जो फ़र्क़ जानते हैं, उनके पास ज़रूरी चीज़ों के लिए हमेशा पैसा रहता है।</p>`}},
+    { title:{en:"How people earn money", hi:"लोग पैसा कैसे कमाते हैं"},
+      body:{
+      en:`<p>Money doesn't grow on trees — it comes from giving <b>value</b> to others. The main ways:</p>
+<ul>
+<li><b>Salary / wages</b> — working for someone: teacher, nurse, driver, engineer.</li>
+<li><b>Business</b> — running your own shop, tailoring service, or company. Higher risk, but you keep the profit.</li>
+<li><b>Skills & services</b> — a plumber, an artist, a coder gets paid per job.</li>
+<li><b>Investments</b> — money you've saved can earn <i>more money</i> by itself (we'll learn this in Module 4!).</li>
+</ul>
+<p>The more useful skills you have, the more you can earn. That's why education is the best investment a student can make — <b>you are your own biggest asset</b>.</p>
+<div class="tip">💡 Even as a student you can build skills that earn later: typing, English, computers, drawing, repairing things, or teaching juniors.</div>`,
+      hi:`<p>पैसा पेड़ पर नहीं उगता — यह दूसरों को <b>कुछ काम की चीज़</b> देने से आता है। मुख्य तरीक़े:</p>
+<ul>
+<li><b>वेतन / मज़दूरी</b> — किसी के लिए काम करना: शिक्षक, नर्स, ड्राइवर, इंजीनियर।</li>
+<li><b>व्यापार</b> — अपनी दुकान, सिलाई का काम, या कंपनी चलाना। जोखिम ज़्यादा, पर मुनाफ़ा आपका।</li>
+<li><b>हुनर और सेवाएँ</b> — प्लंबर, कलाकार, कोडर को हर काम के पैसे मिलते हैं।</li>
+<li><b>निवेश</b> — आपकी बचत खुद और पैसा कमा सकती है (यह हम मॉड्यूल 4 में सीखेंगे!)।</li>
+</ul>
+<p>आपके पास जितने काम के हुनर होंगे, आप उतना ज़्यादा कमा सकते हैं। इसलिए पढ़ाई किसी भी छात्र का सबसे अच्छा निवेश है — <b>आप खुद अपनी सबसे बड़ी पूँजी हैं</b>।</p>
+<div class="tip">💡 छात्र रहते हुए भी आप ऐसे हुनर सीख सकते हैं जो आगे कमाई कराएँ: टाइपिंग, अंग्रेज़ी, कंप्यूटर, ड्राइंग, चीज़ें ठीक करना, या जूनियर्स को पढ़ाना।</div>`}}
+  ],
+  quiz:[
+    { q:{en:"Before money existed, people traded goods directly. This was called…", hi:"पैसे से पहले लोग चीज़ें सीधे बदलते थे। इसे क्या कहते हैं?"},
+      opts:{en:["Banking","Barter","Budgeting","Borrowing"], hi:["बैंकिंग","वस्तु-विनिमय (barter)","बजट","उधार"]}, a:1 },
+    { q:{en:"Which of these is a NEED for a student?", hi:"इनमें से छात्र के लिए ज़रूरत क्या है?"},
+      opts:{en:["Movie tickets","Branded shoes","School books","Chips from the canteen"], hi:["फ़िल्म टिकट","ब्रांडेड जूते","स्कूल की किताबें","कैंटीन के चिप्स"]}, a:2 },
+    { q:{en:"What is a student's biggest asset?", hi:"छात्र की सबसे बड़ी पूँजी क्या है?"},
+      opts:{en:["Pocket money","Their skills & education","A smartphone","Luck"], hi:["जेबखर्च","उनके हुनर और शिक्षा","स्मार्टफ़ोन","क़िस्मत"]}, a:1 }
+  ]
+},
+{
+  id:"m2", icon:"🏦",
+  title:{en:"Saving & Banking", hi:"बचत और बैंकिंग"},
+  desc:{en:"Why saving matters, how banks work, and using UPI safely.", hi:"बचत क्यों ज़रूरी है, बैंक कैसे काम करते हैं, और UPI का सुरक्षित इस्तेमाल।"},
+  lessons:[
+    { title:{en:"Why save money?", hi:"पैसा क्यों बचाएँ?"},
+      body:{
+      en:`<p>Saving means <b>not spending all the money you get</b>. Even ₹5 from your pocket money counts!</p>
+<h3>3 big reasons to save</h3>
+<ul>
+<li><b>Emergencies 🚨</b> — a cycle puncture, a lost notebook, a sudden need at home. Savings protect you.</li>
+<li><b>Goals 🎯</b> — a cricket bat, a school trip, college fees one day. Savings turn dreams into plans.</li>
+<li><b>Freedom 🕊️</b> — people with savings can say "no" to bad situations. Money saved = options.</li>
+</ul>
+<h3>The golden rule</h3>
+<p><b>Save first, spend later.</b> The moment you get money, put some aside — even 10%. Most people do the opposite (spend first, save "whatever is left") and end up saving nothing.</p>
+<div class="tip">💡 Try the <b>gullak (piggy bank) challenge</b>: drop ₹2 or ₹5 in a box every single day. Don't open it for 3 months. You'll be shocked how much is inside.</div>`,
+      hi:`<p>बचत का मतलब है <b>मिले हुए सारे पैसे खर्च न करना</b>। जेबखर्च में से ₹5 भी मायने रखते हैं!</p>
+<h3>बचत के 3 बड़े कारण</h3>
+<ul>
+<li><b>आपातकाल 🚨</b> — साइकिल पंक्चर, खोई हुई कॉपी, घर में अचानक ज़रूरत। बचत आपकी ढाल है।</li>
+<li><b>लक्ष्य 🎯</b> — क्रिकेट बैट, स्कूल ट्रिप, आगे चलकर कॉलेज की फ़ीस। बचत सपनों को योजना बनाती है।</li>
+<li><b>आज़ादी 🕊️</b> — जिनके पास बचत होती है, वे ग़लत हालात को "ना" कह सकते हैं। बचा हुआ पैसा = विकल्प।</li>
+</ul>
+<h3>सुनहरा नियम</h3>
+<p><b>पहले बचाओ, बाद में खर्च करो।</b> जैसे ही पैसा मिले, थोड़ा अलग रख दो — 10% ही सही। ज़्यादातर लोग उल्टा करते हैं (पहले खर्च, फिर "जो बचे वो बचत") और कुछ नहीं बचा पाते।</p>
+<div class="tip">💡 <b>गुल्लक चैलेंज</b> आज़माओ: हर दिन ₹2 या ₹5 डिब्बे में डालो। 3 महीने तक मत खोलो। अंदर कितना निकलेगा, देखकर हैरान रह जाओगे।</div>`}},
+    { title:{en:"Banks & your first account", hi:"बैंक और आपका पहला खाता"},
+      body:{
+      en:`<p>A <b>bank</b> is a safe house for money. You deposit money, the bank keeps it secure, and even pays you a little extra called <b>interest</b> (usually 2.5–4% per year on savings accounts).</p>
+<h3>Why a bank beats a gullak</h3>
+<ul><li>Money can't be lost, stolen, or eaten by termites 🐜</li>
+<li>It <b>grows</b> with interest</li>
+<li>You can receive scholarships and government benefits directly</li>
+<li>You build a record that helps you later (loans for college, etc.)</li></ul>
+<h3>Students CAN have accounts</h3>
+<p>In India, minors above 10 years can open a savings account (with a parent/guardian). The <b>PM Jan Dhan Yojana</b> lets families open <b>zero-balance accounts</b> — no minimum money needed. Many banks also offer special student accounts.</p>
+<div class="tip">💡 Documents usually needed: Aadhaar card, a photo, and a parent/guardian. The article section has a full step-by-step guide!</div>`,
+      hi:`<p><b>बैंक</b> पैसे का सुरक्षित घर है। आप पैसा जमा करते हैं, बैंक उसे सुरक्षित रखता है, और थोड़ा अतिरिक्त भी देता है जिसे <b>ब्याज</b> कहते हैं (बचत खाते पर आमतौर पर साल का 2.5–4%)।</p>
+<h3>बैंक गुल्लक से बेहतर क्यों</h3>
+<ul><li>पैसा खो नहीं सकता, चोरी नहीं हो सकता, दीमक नहीं खा सकती 🐜</li>
+<li>यह ब्याज से <b>बढ़ता</b> है</li>
+<li>छात्रवृत्ति और सरकारी लाभ सीधे खाते में आ सकते हैं</li>
+<li>आगे काम आने वाला रिकॉर्ड बनता है (कॉलेज लोन वग़ैरह)</li></ul>
+<h3>छात्र भी खाता खोल सकते हैं</h3>
+<p>भारत में 10 साल से ऊपर के बच्चे (माता-पिता/अभिभावक के साथ) बचत खाता खोल सकते हैं। <b>पीएम जन धन योजना</b> में परिवार <b>ज़ीरो-बैलेंस खाता</b> खोल सकते हैं — कोई न्यूनतम राशि नहीं चाहिए। कई बैंक छात्रों के लिए ख़ास खाते भी देते हैं।</p>
+<div class="tip">💡 आमतौर पर चाहिए: आधार कार्ड, फ़ोटो, और माता-पिता/अभिभावक। लेख सेक्शन में पूरी स्टेप-बाय-स्टेप गाइड है!</div>`}},
+    { title:{en:"UPI & digital money — safely", hi:"UPI और डिजिटल पैसा — सुरक्षित तरीक़े से"},
+      body:{
+      en:`<p>India leads the world in digital payments! <b>UPI</b> (Unified Payments Interface) lets anyone send money instantly using apps like PhonePe, Google Pay, or Paytm — even at the smallest chai stall.</p>
+<h3>How UPI works</h3>
+<p>Your bank account links to a UPI ID (like name@upi). Scan a QR code or enter an ID, type the amount, enter your secret <b>UPI PIN</b> — done. Money moves in seconds, 24/7, for free.</p>
+<h3>The safety rules (memorize these!)</h3>
+<ul>
+<li>Your UPI PIN is needed only to <b>SEND</b> money. <b>Never</b> enter a PIN to "receive" money — that's always a scam.</li>
+<li>Never share your PIN or OTP with anyone. Not "bank officers", not "lottery callers". Real banks never ask.</li>
+<li>Don't click payment links sent by strangers.</li>
+<li>If something feels too good to be true ("Win ₹5,000! Just pay ₹99!") — it is.</li>
+</ul>
+<div class="tip">💡 Scammers target young people because they're new to digital money. Now you know better than most adults!</div>`,
+      hi:`<p>डिजिटल पेमेंट में भारत दुनिया में सबसे आगे है! <b>UPI</b> से कोई भी PhonePe, Google Pay या Paytm जैसे ऐप से तुरंत पैसा भेज सकता है — छोटी सी चाय की दुकान पर भी।</p>
+<h3>UPI कैसे काम करता है</h3>
+<p>आपका बैंक खाता एक UPI ID से जुड़ता है (जैसे name@upi)। QR कोड स्कैन करो या ID डालो, रक़म लिखो, अपना गुप्त <b>UPI PIN</b> डालो — हो गया। पैसा सेकंडों में पहुँचता है, 24/7, मुफ़्त।</p>
+<h3>सुरक्षा के नियम (याद कर लो!)</h3>
+<ul>
+<li>UPI PIN सिर्फ़ पैसा <b>भेजने</b> के लिए चाहिए। पैसा "पाने" के लिए <b>कभी</b> PIN मत डालो — वह हमेशा धोखा है।</li>
+<li>अपना PIN या OTP किसी को मत बताओ। न "बैंक अधिकारी" को, न "लॉटरी वाले" को। असली बैंक कभी नहीं पूछते।</li>
+<li>अनजान लोगों के भेजे पेमेंट लिंक पर क्लिक मत करो।</li>
+<li>अगर कुछ सच होने के लिए बहुत अच्छा लगे ("₹5,000 जीतो! बस ₹99 दो!") — तो वह झूठ है।</li>
+</ul>
+<div class="tip">💡 ठग नौजवानों को निशाना बनाते हैं क्योंकि वे डिजिटल पैसे में नए होते हैं। अब आप ज़्यादातर बड़ों से भी समझदार हैं!</div>`}}
+  ],
+  quiz:[
+    { q:{en:"What is the golden rule of saving?", hi:"बचत का सुनहरा नियम क्या है?"},
+      opts:{en:["Spend first, save what's left","Save first, spend later","Never spend anything","Borrow when needed"], hi:["पहले खर्च, जो बचे वो बचत","पहले बचाओ, बाद में खर्च करो","कभी कुछ खर्च मत करो","ज़रूरत पर उधार लो"]}, a:1 },
+    { q:{en:"The extra money a bank pays you for keeping your savings is called…", hi:"बैंक आपकी बचत रखने पर जो अतिरिक्त पैसा देता है, उसे क्या कहते हैं?"},
+      opts:{en:["Tax","Fee","Interest","Bonus"], hi:["टैक्स","फ़ीस","ब्याज","बोनस"]}, a:2 },
+    { q:{en:"Someone says: 'Enter your UPI PIN to RECEIVE ₹500.' What do you do?", hi:"कोई कहता है: '₹500 पाने के लिए UPI PIN डालो।' आप क्या करोगे?"},
+      opts:{en:["Enter the PIN quickly","Share the PIN with them","Refuse — it's a scam","Ask for ₹1000 instead"], hi:["जल्दी से PIN डालो","उन्हें PIN बता दो","मना कर दो — यह धोखा है","₹1000 माँगो"]}, a:2 }
+  ]
+},
+{
+  id:"m3", icon:"📒",
+  title:{en:"Budgeting & Smart Spending", hi:"बजट और समझदारी से खर्च"},
+  desc:{en:"Make a plan for your money and beat impulse buying.", hi:"अपने पैसों की योजना बनाओ और बिना सोचे खर्च करने से बचो।"},
+  lessons:[
+    { title:{en:"What is a budget?", hi:"बजट क्या है?"},
+      body:{
+      en:`<p>A <b>budget</b> is simply a plan for your money: how much comes in, and where it should go. Even the Government of India makes one every year!</p>
+<h3>A student budget in 3 steps</h3>
+<ul>
+<li><b>1. Income</b> — write down what you get: pocket money, festival gifts (Diwali/Eid money!), small earnings.</li>
+<li><b>2. Expenses</b> — write what you spend on: snacks, bus fare, recharge, stationery.</li>
+<li><b>3. Plan</b> — decide BEFORE the week starts where each rupee goes.</li></ul>
+<p>Example with ₹200/week: ₹40 saved (20%), ₹60 school needs, ₹100 for fun and snacks.</p>
+<div class="tip">💡 Write your budget in the last page of any notebook, or in a phone note. What gets written gets managed!</div>`,
+      hi:`<p><b>बजट</b> बस आपके पैसों की योजना है: कितना आता है, और कहाँ जाना चाहिए। भारत सरकार भी हर साल बजट बनाती है!</p>
+<h3>3 स्टेप में छात्र का बजट</h3>
+<ul>
+<li><b>1. आमदनी</b> — लिखो क्या मिलता है: जेबखर्च, त्योहार के पैसे (दिवाली/ईदी!), छोटी-मोटी कमाई।</li>
+<li><b>2. खर्च</b> — लिखो कहाँ जाता है: नाश्ता, बस किराया, रिचार्ज, स्टेशनरी।</li>
+<li><b>3. योजना</b> — हफ़्ता शुरू होने से <b>पहले</b> तय करो कि हर रुपया कहाँ जाएगा।</li></ul>
+<p>₹200/हफ़्ते का उदाहरण: ₹40 बचत (20%), ₹60 स्कूल की ज़रूरतें, ₹100 मौज-मस्ती और नाश्ता।</p>
+<div class="tip">💡 बजट किसी कॉपी के आख़िरी पन्ने पर या फ़ोन के नोट में लिखो। जो लिखा जाता है, वही सँभलता है!</div>`}},
+    { title:{en:"The 50-30-20 rule (student edition)", hi:"50-30-20 नियम (छात्र संस्करण)"},
+      body:{
+      en:`<p>Adults around the world use a famous formula called <b>50-30-20</b>:</p>
+<ul><li><b>50% Needs</b> — rent, food, bills</li>
+<li><b>30% Wants</b> — fun, eating out</li>
+<li><b>20% Savings</b> — always, no excuses</li></ul>
+<h3>Your student version</h3>
+<p>Since family covers your big needs, flip it to <b>50-30-20 for students</b>:</p>
+<ul><li><b>50% Fun & wants</b> — snacks, games, treats (yes, really!)</li>
+<li><b>30% School & needs</b> — pens, copies, fares</li>
+<li><b>20% Savings</b> — your future fund. <b>Untouchable.</b></li></ul>
+<p>On ₹100, that's ₹50 fun, ₹30 needs, ₹20 saved. The exact split can flex — the <b>20% saving never does</b>.</p>
+<div class="tip">💡 The habit matters more than the amount. Someone who saves ₹20 from ₹100 will later save ₹20,000 from ₹1,00,000. Same habit, bigger numbers.</div>`,
+      hi:`<p>दुनिया भर के बड़े एक मशहूर फ़ॉर्मूला इस्तेमाल करते हैं — <b>50-30-20</b>:</p>
+<ul><li><b>50% ज़रूरतें</b> — किराया, खाना, बिल</li>
+<li><b>30% इच्छाएँ</b> — मौज-मस्ती, बाहर खाना</li>
+<li><b>20% बचत</b> — हमेशा, कोई बहाना नहीं</li></ul>
+<h3>आपका छात्र संस्करण</h3>
+<p>क्योंकि बड़ी ज़रूरतें परिवार उठाता है, छात्रों के लिए इसे ऐसे पलटो:</p>
+<ul><li><b>50% मौज और इच्छाएँ</b> — नाश्ता, गेम, ट्रीट (हाँ, सच में!)</li>
+<li><b>30% स्कूल और ज़रूरतें</b> — पेन, कॉपियाँ, किराया</li>
+<li><b>20% बचत</b> — आपका भविष्य फ़ंड। <b>इसे हाथ नहीं लगाना।</b></li></ul>
+<p>₹100 पर: ₹50 मौज, ₹30 ज़रूरतें, ₹20 बचत। बँटवारा थोड़ा बदल सकता है — पर <b>20% बचत कभी नहीं बदलती</b>।</p>
+<div class="tip">💡 रक़म से ज़्यादा आदत मायने रखती है। जो ₹100 में से ₹20 बचाता है, वही आगे ₹1,00,000 में से ₹20,000 बचाएगा। आदत वही, आँकड़े बड़े।</div>`}},
+    { title:{en:"Beating impulse buying", hi:"बिना सोचे ख़रीदारी से कैसे बचें"},
+      body:{
+      en:`<p><b>Impulse buying</b> = buying something you didn't plan to, just because you saw it. Shops and apps are DESIGNED to make you do this: bright packets at the counter, "Only 2 left!", "50% off ends tonight!"</p>
+<h3>Your defence toolkit</h3>
+<ul>
+<li><b>The 24-hour rule</b> — want something? Wait one day. Most cravings vanish by morning.</li>
+<li><b>Cost in hours</b> — that ₹300 thing = how many days of pocket money? Is it worth it?</li>
+<li><b>Shop with a list</b> — buy what's on it, nothing else.</li>
+<li><b>Beware of "sales"</b> — saving ₹50 on something you didn't need means you LOST the rest, not saved ₹50.</li>
+</ul>
+<div class="tip">💡 Companies spend crores on ads to make you spend. Every time you pause and think, you win against a billion-rupee industry. Feel proud!</div>`,
+      hi:`<p><b>इम्पल्स बाइंग</b> = बिना योजना के कुछ ख़रीद लेना, सिर्फ़ इसलिए कि दिख गया। दुकानें और ऐप ऐसा कराने के लिए ही बने हैं: काउंटर पर चमकीले पैकेट, "सिर्फ़ 2 बचे!", "50% छूट आज रात तक!"</p>
+<h3>आपका बचाव</h3>
+<ul>
+<li><b>24-घंटे का नियम</b> — कुछ चाहिए? एक दिन रुको। ज़्यादातर मन सुबह तक बदल जाता है।</li>
+<li><b>क़ीमत को दिनों में नापो</b> — ₹300 की चीज़ = कितने दिनों का जेबखर्च? क्या यह उतनी ज़रूरी है?</li>
+<li><b>लिस्ट बनाकर ख़रीदो</b> — जो लिस्ट में है वही लो, और कुछ नहीं।</li>
+<li><b>"सेल" से सावधान</b> — जो चीज़ चाहिए ही नहीं थी उस पर ₹50 बचाना मतलब बाक़ी पैसे <b>गँवाना</b>, बचाना नहीं।</li>
+</ul>
+<div class="tip">💡 कंपनियाँ आपसे खर्च करवाने के लिए करोड़ों के विज्ञापन बनाती हैं। हर बार जब आप रुककर सोचते हो, आप अरबों की इंडस्ट्री से जीत जाते हो। गर्व करो!</div>`}}
+  ],
+  quiz:[
+    { q:{en:"A budget is…", hi:"बजट है…"},
+      opts:{en:["A type of bank account","A plan for your money","A government tax","A kind of loan"], hi:["एक तरह का बैंक खाता","आपके पैसों की योजना","सरकारी टैक्स","एक तरह का क़र्ज़"]}, a:1 },
+    { q:{en:"In the student 50-30-20 rule, the 20% is for…", hi:"छात्र 50-30-20 नियम में 20% किसके लिए है?"},
+      opts:{en:["Snacks","Savings — untouchable","Mobile recharge","Movies"], hi:["नाश्ता","बचत — जिसे हाथ नहीं लगाना","मोबाइल रिचार्ज","फ़िल्में"]}, a:1 },
+    { q:{en:"You suddenly want a ₹250 toy you just saw. Best move?", hi:"अचानक ₹250 का खिलौना देखकर मन कर गया। सबसे अच्छा क़दम?"},
+      opts:{en:["Buy it before it's gone","Borrow money to buy it","Wait 24 hours, then decide","Buy two"], hi:["ख़त्म होने से पहले ख़रीद लो","उधार लेकर ख़रीदो","24 घंटे रुको, फिर सोचो","दो ख़रीद लो"]}, a:2 }
+  ]
+},
+{
+  id:"m4", icon:"📈",
+  title:{en:"Investing & Growth", hi:"निवेश और बढ़त"},
+  desc:{en:"Compound interest, stocks, mutual funds — and spotting scams.", hi:"चक्रवृद्धि ब्याज, शेयर, म्यूचुअल फ़ंड — और धोखों की पहचान।"},
+  lessons:[
+    { title:{en:"The magic of compounding", hi:"चक्रवृद्धि का जादू"},
+      body:{
+      en:`<p>Albert Einstein reportedly called compound interest the 8th wonder of the world. Here's why.</p>
+<h3>Simple vs compound</h3>
+<p><b>Simple interest:</b> only your original money earns. ₹100 at 10% gives ₹10 every year. After 10 years: ₹200.</p>
+<p><b>Compound interest:</b> your interest ALSO earns interest. ₹100 becomes ₹110, then ₹121, then ₹133… After 10 years: <b>₹259</b>. After 30 years: <b>₹1,745</b> — from doing nothing!</p>
+<h3>The two secret ingredients</h3>
+<ul><li><b>Time</b> — the earlier you start, the more powerful it gets. A 15-year-old who saves has a superpower a 40-year-old can never buy.</li>
+<li><b>Patience</b> — compounding is slow at first, then explosive. Don't dig up the seed to check if it's growing.</li></ul>
+<div class="tip">💡 Rule of 72: divide 72 by the interest rate to know how many years your money takes to DOUBLE. At 12%, money doubles every 6 years!</div>`,
+      hi:`<p>कहा जाता है कि आइंस्टाइन ने चक्रवृद्धि ब्याज को दुनिया का 8वाँ अजूबा कहा था। क्यों, देखो।</p>
+<h3>साधारण बनाम चक्रवृद्धि</h3>
+<p><b>साधारण ब्याज:</b> सिर्फ़ आपका मूल पैसा कमाता है। ₹100 पर 10% मतलब हर साल ₹10। 10 साल बाद: ₹200।</p>
+<p><b>चक्रवृद्धि ब्याज:</b> आपका ब्याज भी ब्याज कमाता है। ₹100 बनता है ₹110, फिर ₹121, फिर ₹133… 10 साल बाद: <b>₹259</b>। 30 साल बाद: <b>₹1,745</b> — कुछ किए बिना!</p>
+<h3>दो गुप्त सामग्री</h3>
+<ul><li><b>समय</b> — जितनी जल्दी शुरू करोगे, उतनी ताक़त मिलेगी। 15 साल का बचत करने वाला बच्चा वह सुपरपावर रखता है जो 40 साल का इंसान ख़रीद नहीं सकता।</li>
+<li><b>धैर्य</b> — चक्रवृद्धि पहले धीमी, फिर धमाकेदार होती है। बीज उग रहा है या नहीं, देखने के लिए उसे खोदो मत।</li></ul>
+<div class="tip">💡 72 का नियम: 72 को ब्याज दर से भाग दो — पता चलेगा पैसा कितने सालों में दोगुना होगा। 12% पर पैसा हर 6 साल में दोगुना!</div>`}},
+    { title:{en:"Stocks & mutual funds, simply", hi:"शेयर और म्यूचुअल फ़ंड, आसान भाषा में"},
+      body:{
+      en:`<p>When you buy a <b>stock (share)</b>, you buy a tiny piece of a real company. If the company grows, your piece becomes worth more. If it struggles, it's worth less.</p>
+<p>Indian companies trade on stock exchanges like the <b>BSE</b> (Asia's oldest, founded 1875 in Mumbai!) and <b>NSE</b>. The <b>Sensex</b> and <b>Nifty</b> are scoreboards showing how top companies are doing overall.</p>
+<h3>Mutual funds = team cricket</h3>
+<p>Picking single stocks is hard. A <b>mutual fund</b> pools money from many people and a professional spreads it across dozens of companies. One bad company can't sink you — that's called <b>diversification</b>. A <b>SIP</b> (Systematic Investment Plan) lets people invest small fixed amounts monthly, even ₹100–₹500.</p>
+<h3>The honest truth about risk</h3>
+<ul><li>Higher possible reward = higher risk. Always.</li>
+<li>Stock prices go up AND down. Investing is for <b>years</b>, not days.</li>
+<li>You need to be 18+ to invest directly (until then: learn, and play our Bazaar Bull game!).</li></ul>
+<div class="tip">💡 Never invest money you can't afford to lose, and never "invest" with someone promising guaranteed high returns — see the next lesson.</div>`,
+      hi:`<p>जब आप <b>शेयर (स्टॉक)</b> ख़रीदते हो, तो असली कंपनी का छोटा सा हिस्सा ख़रीदते हो। कंपनी बढ़ी, तो आपका हिस्सा महँगा। कंपनी डूबी, तो सस्ता।</p>
+<p>भारतीय कंपनियाँ <b>BSE</b> (एशिया का सबसे पुराना, 1875 में मुंबई में बना!) और <b>NSE</b> जैसे शेयर बाज़ारों में ख़रीदी-बेची जाती हैं। <b>सेंसेक्स</b> और <b>निफ़्टी</b> स्कोरबोर्ड हैं जो दिखाते हैं कि बड़ी कंपनियाँ कुल मिलाकर कैसा कर रही हैं।</p>
+<h3>म्यूचुअल फ़ंड = टीम क्रिकेट</h3>
+<p>अकेले शेयर चुनना मुश्किल है। <b>म्यूचुअल फ़ंड</b> में कई लोगों का पैसा जमा होता है और एक जानकार उसे दर्जनों कंपनियों में बाँट देता है। एक ख़राब कंपनी आपको डुबा नहीं सकती — इसे <b>विविधीकरण (diversification)</b> कहते हैं। <b>SIP</b> से लोग हर महीने छोटी तय रक़म लगा सकते हैं, ₹100–₹500 भी।</p>
+<h3>जोखिम का सच</h3>
+<ul><li>ज़्यादा संभावित फ़ायदा = ज़्यादा जोखिम। हमेशा।</li>
+<li>शेयर के भाव ऊपर भी जाते हैं और नीचे भी। निवेश <b>सालों</b> के लिए होता है, दिनों के लिए नहीं।</li>
+<li>सीधे निवेश के लिए 18+ होना ज़रूरी है (तब तक: सीखो, और हमारा बाज़ार बुल गेम खेलो!)।</li></ul>
+<div class="tip">💡 वह पैसा कभी मत लगाओ जिसे खोने की गुंजाइश नहीं, और "पक्का ऊँचा रिटर्न" का वादा करने वाले के पास कभी मत जाओ — अगला पाठ देखो।</div>`}},
+    { title:{en:"Scams: too good to be true", hi:"धोखे: जो सच होने के लिए बहुत अच्छा लगे"},
+      body:{
+      en:`<p>Every year, lakhs of Indians — including smart, educated people — lose money to scams. Your shield is knowing the patterns.</p>
+<h3>Classic scam patterns</h3>
+<ul>
+<li><b>"Guaranteed" high returns</b> — "Double your money in 3 months!" Real investing has NO guarantees. Anyone promising them is lying.</li>
+<li><b>Ponzi/chit scams</b> — old investors are paid with new investors' money, until it collapses.</li>
+<li><b>"Pay a small fee to unlock a prize"</b> — lottery you never entered, parcel stuck in customs, job offer needing a "registration fee".</li>
+<li><b>Pressure & secrecy</b> — "Decide NOW!", "Don't tell your family!" Honest deals survive daylight and time.</li>
+<li><b>Tips from strangers</b> — Telegram/WhatsApp groups pushing a "sure-shot stock" are usually pump-and-dump traps.</li>
+</ul>
+<h3>Your 3-question shield</h3>
+<p>1) Is it promising unusually high or guaranteed returns? 2) Am I being rushed? 3) Is it regulated (SEBI/RBI)? Any wrong answer → walk away.</p>
+<div class="tip">💡 If money is lost to fraud, report it fast: national cybercrime helpline <b>1930</b> or cybercrime.gov.in.</div>`,
+      hi:`<p>हर साल लाखों भारतीय — पढ़े-लिखे समझदार लोग भी — धोखों में पैसा गँवाते हैं। आपकी ढाल है इन तरीक़ों को पहचानना।</p>
+<h3>धोखे के जाने-पहचाने तरीक़े</h3>
+<ul>
+<li><b>"गारंटीड" ऊँचे रिटर्न</b> — "3 महीने में पैसा डबल!" असली निवेश में कोई गारंटी नहीं होती। जो वादा करे, वह झूठ बोल रहा है।</li>
+<li><b>पोंज़ी/चिट घोटाले</b> — पुराने निवेशकों को नए निवेशकों के पैसे से भुगतान होता है, जब तक सब ढह न जाए।</li>
+<li><b>"इनाम पाने के लिए छोटी फ़ीस दो"</b> — ऐसी लॉटरी जो आपने खेली ही नहीं, कस्टम में अटका पार्सल, "रजिस्ट्रेशन फ़ीस" माँगती नौकरी।</li>
+<li><b>दबाव और गोपनीयता</b> — "अभी फ़ैसला करो!", "घर में मत बताना!" ईमानदार सौदे रोशनी और समय से नहीं डरते।</li>
+<li><b>अनजान लोगों की टिप</b> — Telegram/WhatsApp ग्रुप का "पक्का शेयर" अक्सर फँसाने का जाल होता है।</li>
+</ul>
+<h3>आपकी 3-सवालों की ढाल</h3>
+<p>1) क्या असामान्य ऊँचे या पक्के रिटर्न का वादा है? 2) क्या मुझ पर जल्दी का दबाव है? 3) क्या यह नियमों के तहत है (SEBI/RBI)? कोई भी जवाब ग़लत → दूर हो जाओ।</p>
+<div class="tip">💡 अगर धोखे में पैसा चला जाए, तुरंत रिपोर्ट करो: राष्ट्रीय साइबर क्राइम हेल्पलाइन <b>1930</b> या cybercrime.gov.in।</div>`}}
+  ],
+  quiz:[
+    { q:{en:"With compound interest, you earn interest on…", hi:"चक्रवृद्धि ब्याज में आपको ब्याज मिलता है…"},
+      opts:{en:["Only your original money","Your money AND past interest","Only after 18","Only in banks"], hi:["सिर्फ़ मूल रक़म पर","मूल रक़म और पिछले ब्याज दोनों पर","सिर्फ़ 18 के बाद","सिर्फ़ बैंकों में"]}, a:1 },
+    { q:{en:"A mutual fund reduces risk by…", hi:"म्यूचुअल फ़ंड जोखिम कम करता है…"},
+      opts:{en:["Guaranteeing profits","Spreading money across many companies","Avoiding the stock market","Magic"], hi:["मुनाफ़े की गारंटी देकर","पैसा कई कंपनियों में बाँटकर","शेयर बाज़ार से दूर रहकर","जादू से"]}, a:1 },
+    { q:{en:"Someone promises to DOUBLE your money in 2 months, guaranteed. This is…", hi:"कोई 2 महीने में पैसा डबल करने की गारंटी देता है। यह है…"},
+      opts:{en:["A great opportunity","Normal investing","Almost certainly a scam","A bank scheme"], hi:["शानदार मौक़ा","सामान्य निवेश","लगभग पक्का धोखा","बैंक की योजना"]}, a:2 }
+  ]
+}
+];
+</script>
+
+<script>
+/* ============ ARTICLES ============ */
+const ARTICLES = [
+{
+  id:"a1", icon:"🏦", mins:4,
+  title:{en:"How to open your first bank account in India", hi:"भारत में अपना पहला बैंक खाता कैसे खोलें"},
+  teaser:{en:"A step-by-step guide for students and families — including zero-balance Jan Dhan accounts.", hi:"छात्रों और परिवारों के लिए स्टेप-बाय-स्टेप गाइड — ज़ीरो-बैलेंस जन धन खाते समेत।"},
+  body:{
+  en:`<p>Opening a bank account sounds like an "adults only" thing, but in India, students above 10 can have one (operated with a parent/guardian for minors). Here's the simple path.</p>
+<h3>Step 1: Pick the account type</h3>
+<ul><li><b>Minor savings account</b> — most big banks (SBI, PNB, Bank of Baroda, etc.) offer these for students, often with no minimum balance.</li>
+<li><b>PM Jan Dhan Yojana (PMJDY) account</b> — a government scheme for families. Zero balance required, free RuPay debit card, and government benefits/scholarships come directly into it.</li></ul>
+<h3>Step 2: Gather documents</h3>
+<ul><li>Aadhaar card (yours, and a parent's/guardian's for minor accounts)</li>
+<li>Passport-size photos</li>
+<li>Birth certificate or school ID (sometimes asked for proof of age)</li></ul>
+<h3>Step 3: Visit the branch (or apply online)</h3>
+<p>Go to the nearest branch with your parent/guardian, ask for an account opening form, fill it, attach the documents and photos, and submit. Many banks also allow online applications. The account is usually ready within a few days.</p>
+<h3>Step 4: Use it well</h3>
+<ul><li>Deposit savings regularly, even tiny amounts</li>
+<li>Keep your passbook/details safe and PIN secret</li>
+<li>Watch your balance grow with interest!</li></ul>
+<div class="tip">💡 If your scholarship requires a bank account in YOUR name, mention it at the bank — they handle this all the time.</div>`,
+  hi:`<p>बैंक खाता खोलना "सिर्फ़ बड़ों का काम" लगता है, पर भारत में 10 साल से ऊपर के छात्र भी खाता रख सकते हैं (नाबालिगों के लिए माता-पिता/अभिभावक के साथ)। आसान रास्ता यह है।</p>
+<h3>स्टेप 1: खाते का प्रकार चुनो</h3>
+<ul><li><b>नाबालिग बचत खाता</b> — ज़्यादातर बड़े बैंक (SBI, PNB, बैंक ऑफ़ बड़ौदा आदि) छात्रों के लिए ये देते हैं, अक्सर बिना न्यूनतम बैलेंस के।</li>
+<li><b>पीएम जन धन योजना (PMJDY) खाता</b> — परिवारों के लिए सरकारी योजना। ज़ीरो बैलेंस, मुफ़्त RuPay डेबिट कार्ड, और सरकारी लाभ/छात्रवृत्ति सीधे खाते में।</li></ul>
+<h3>स्टेप 2: दस्तावेज़ जुटाओ</h3>
+<ul><li>आधार कार्ड (आपका, और नाबालिग खाते के लिए माता-पिता/अभिभावक का)</li>
+<li>पासपोर्ट साइज़ फ़ोटो</li>
+<li>जन्म प्रमाणपत्र या स्कूल ID (कभी-कभी उम्र के प्रमाण के लिए)</li></ul>
+<h3>स्टेप 3: ब्रांच जाओ (या ऑनलाइन आवेदन करो)</h3>
+<p>माता-पिता/अभिभावक के साथ नज़दीकी ब्रांच जाओ, खाता खोलने का फ़ॉर्म लो, भरो, दस्तावेज़ और फ़ोटो लगाओ, जमा कर दो। कई बैंक ऑनलाइन आवेदन भी लेते हैं। खाता आमतौर पर कुछ दिनों में चालू हो जाता है।</p>
+<h3>स्टेप 4: अच्छे से इस्तेमाल करो</h3>
+<ul><li>नियमित बचत जमा करो, छोटी रक़म भी</li>
+<li>पासबुक/जानकारी सुरक्षित और PIN गुप्त रखो</li>
+<li>ब्याज से अपना बैलेंस बढ़ते देखो!</li></ul>
+<div class="tip">💡 अगर छात्रवृत्ति के लिए आपके नाम का खाता चाहिए, तो बैंक में बताओ — वे रोज़ ऐसे खाते खोलते हैं।</div>`}
+},
+{
+  id:"a2", icon:"🛡️", mins:3,
+  title:{en:"5 UPI safety rules that protect your family's money", hi:"5 UPI सुरक्षा नियम जो आपके परिवार का पैसा बचाएँगे"},
+  teaser:{en:"Share these with your parents and grandparents — you might save them from a scam.", hi:"इन्हें अपने माता-पिता और दादा-दादी से साझा करो — शायद आप उन्हें धोखे से बचा लो।"},
+  body:{
+  en:`<p>You're probably the "tech person" of your family. That makes you the family's first line of defence against digital fraud. Teach everyone these five rules:</p>
+<h3>Rule 1: PIN is only for SENDING</h3>
+<p>You never need to enter a UPI PIN, scan a QR, or "accept a request" to RECEIVE money. Anyone who says otherwise is a scammer. Full stop.</p>
+<h3>Rule 2: No one legitimate ever asks for OTP</h3>
+<p>Not the bank, not the police, not "customer care", not the electricity board. An OTP shared = money gone.</p>
+<h3>Rule 3: Don't trust caller ID or urgency</h3>
+<p>Scammers fake numbers and create panic: "Your account will be blocked in 10 minutes!" Banks never threaten like this. Hang up, call the bank's official number from its website/passbook.</p>
+<h3>Rule 4: Verify before you pay</h3>
+<p>Check the name shown before confirming any UPI payment. Paying the wrong person is very hard to reverse.</p>
+<h3>Rule 5: If cheated, act FAST</h3>
+<p>Call <b>1930</b> (national cybercrime helpline) or file at cybercrime.gov.in immediately. Quick reports massively increase the chance of freezing the money.</p>
+<div class="tip">💡 Print or write these 5 rules and stick them near your home's main phone. Seriously.</div>`,
+  hi:`<p>आप शायद अपने घर के "टेक एक्सपर्ट" हो। इसका मतलब है डिजिटल धोखाधड़ी के ख़िलाफ़ आप परिवार की पहली ढाल हो। सबको ये पाँच नियम सिखाओ:</p>
+<h3>नियम 1: PIN सिर्फ़ भेजने के लिए</h3>
+<p>पैसा <b>पाने</b> के लिए कभी UPI PIN डालने, QR स्कैन करने या "रिक्वेस्ट स्वीकार" करने की ज़रूरत नहीं होती। जो कहे, वह ठग है। बस।</p>
+<h3>नियम 2: OTP कोई सही इंसान नहीं माँगता</h3>
+<p>न बैंक, न पुलिस, न "कस्टमर केयर", न बिजली विभाग। OTP बताया = पैसा गया।</p>
+<h3>नियम 3: कॉलर ID और जल्दबाज़ी पर भरोसा मत करो</h3>
+<p>ठग नंबर नक़ली बनाते हैं और घबराहट पैदा करते हैं: "10 मिनट में खाता बंद हो जाएगा!" बैंक ऐसी धमकी कभी नहीं देते। फ़ोन काटो, बैंक का असली नंबर वेबसाइट/पासबुक से लेकर ख़ुद कॉल करो।</p>
+<h3>नियम 4: भुगतान से पहले नाम जाँचो</h3>
+<p>UPI पेमेंट कन्फ़र्म करने से पहले दिखने वाला नाम देखो। ग़लत इंसान को गया पैसा वापस लाना बहुत मुश्किल है।</p>
+<h3>नियम 5: धोखा हो जाए तो तुरंत क़दम उठाओ</h3>
+<p>तुरंत <b>1930</b> (राष्ट्रीय साइबर क्राइम हेल्पलाइन) पर कॉल करो या cybercrime.gov.in पर शिकायत करो। जल्दी रिपोर्ट से पैसा रुकने की संभावना बहुत बढ़ जाती है।</p>
+<div class="tip">💡 ये 5 नियम लिखकर घर के मुख्य फ़ोन के पास चिपका दो। सच में।</div>`}
+},
+{
+  id:"a3", icon:"🎓", mins:4,
+  title:{en:"Scholarships: free money for your education", hi:"छात्रवृत्तियाँ: आपकी पढ़ाई के लिए मुफ़्त पैसा"},
+  teaser:{en:"Crores of rupees in scholarships go unclaimed every year. Here's how to find yours.", hi:"हर साल करोड़ों की छात्रवृत्तियाँ बिना दावे के रह जाती हैं। अपनी कैसे ढूँढें, जानो।"},
+  body:{
+  en:`<p>A scholarship is money given for education that you <b>never repay</b>. India has hundreds of them — central government, state government, and private. Many go unclaimed simply because students don't know they exist.</p>
+<h3>Where to look</h3>
+<ul>
+<li><b>National Scholarship Portal (scholarships.gov.in)</b> — the central hub for government scholarships: pre-matric (before class 10), post-matric, merit-cum-means and more.</li>
+<li><b>Your state's scholarship portal</b> — most states run their own schemes too.</li>
+<li><b>NMMS</b> — National Means-cum-Merit Scholarship for class 8 students from families with lower income, paying ₹12,000/year through class 9–12.</li>
+<li><b>Private & NGO scholarships</b> — companies and trusts offer many; portals like Buddy4Study list them.</li>
+<li><b>Ask at school</b> — teachers and principals often know local schemes first.</li></ul>
+<h3>What you'll usually need</h3>
+<ul><li>A bank account (often in the student's name — see our article!)</li>
+<li>Aadhaar, income certificate, caste certificate if applicable, marksheets</li></ul>
+<h3>Golden tips</h3>
+<ul><li>Deadlines matter — most portals open around July–October. Set a reminder.</li>
+<li>Applying is FREE. Anyone charging a "fee" to get you a government scholarship is scamming you.</li>
+<li>Apply to many. It costs nothing but time.</li></ul>
+<div class="tip">💡 One afternoon of form-filling can be worth more than a year of pocket money. Best hourly "salary" you'll ever earn!</div>`,
+  hi:`<p>छात्रवृत्ति पढ़ाई के लिए मिलने वाला ऐसा पैसा है जो <b>कभी लौटाना नहीं पड़ता</b>। भारत में सैकड़ों हैं — केंद्र सरकार, राज्य सरकार और निजी। कई सिर्फ़ इसलिए बिना दावे के रह जाती हैं क्योंकि छात्रों को पता ही नहीं होता।</p>
+<h3>कहाँ ढूँढें</h3>
+<ul>
+<li><b>नेशनल स्कॉलरशिप पोर्टल (scholarships.gov.in)</b> — सरकारी छात्रवृत्तियों का केंद्र: प्री-मैट्रिक (कक्षा 10 से पहले), पोस्ट-मैट्रिक, मेरिट-कम-मीन्स वग़ैरह।</li>
+<li><b>आपके राज्य का स्कॉलरशिप पोर्टल</b> — ज़्यादातर राज्य अपनी योजनाएँ भी चलाते हैं।</li>
+<li><b>NMMS</b> — कम आय वाले परिवारों के कक्षा 8 के छात्रों के लिए राष्ट्रीय योजना, कक्षा 9–12 तक ₹12,000/साल।</li>
+<li><b>निजी और NGO छात्रवृत्तियाँ</b> — कंपनियाँ और ट्रस्ट कई देते हैं; Buddy4Study जैसे पोर्टल इनकी सूची रखते हैं।</li>
+<li><b>स्कूल में पूछो</b> — शिक्षकों और प्रिंसिपल को स्थानीय योजनाएँ सबसे पहले पता होती हैं।</li></ul>
+<h3>आमतौर पर क्या चाहिए</h3>
+<ul><li>बैंक खाता (अक्सर छात्र के नाम — हमारा लेख देखो!)</li>
+<li>आधार, आय प्रमाणपत्र, लागू हो तो जाति प्रमाणपत्र, मार्कशीट</li></ul>
+<h3>सुनहरे सुझाव</h3>
+<ul><li>आख़िरी तारीख़ें ज़रूरी हैं — ज़्यादातर पोर्टल जुलाई–अक्टूबर में खुलते हैं। रिमाइंडर लगाओ।</li>
+<li>आवेदन मुफ़्त है। सरकारी छात्रवृत्ति दिलाने की "फ़ीस" माँगने वाला ठग है।</li>
+<li>कई जगह आवेदन करो। समय के अलावा कुछ नहीं लगता।</li></ul>
+<div class="tip">💡 फ़ॉर्म भरने की एक दोपहर साल भर के जेबखर्च से ज़्यादा दिला सकती है। सबसे अच्छी "घंटे की कमाई"!</div>`}
+},
+{
+  id:"a4", icon:"🌱", mins:3,
+  title:{en:"The ₹10-a-day story: how small savings become lakhs", hi:"रोज़ ₹10 की कहानी: छोटी बचत कैसे लाखों बनती है"},
+  teaser:{en:"Real numbers showing why starting young is a superpower.", hi:"असली आँकड़े जो बताते हैं कि जल्दी शुरुआत क्यों सुपरपावर है।"},
+  body:{
+  en:`<p>Meet Asha and Vikram. Both save the same way — ₹10 a day, about ₹300 a month — and invest it where it grows around 12% a year (roughly what Indian equity mutual funds have averaged over long periods; not guaranteed).</p>
+<h3>The only difference: when they start</h3>
+<ul>
+<li><b>Asha starts at 15.</b> By age 45, her ₹10/day has become about <b>₹10.5 lakh</b> — from saving only ₹1.08 lakh of her own money.</li>
+<li><b>Vikram starts at 30.</b> By 45, the same habit gives him about <b>₹1.5 lakh</b>.</li>
+</ul>
+<p>Same money. Same discipline. Asha ends up with roughly <b>7 times more</b> — because her money had more time to compound.</p>
+<h3>Why time wins</h3>
+<p>Compounding is like a snowball rolling down a hill. The first few years it barely grows. Then it picks up its own weight, and its own weight picks up more. The longest hill always wins, and as a student, <b>you're standing on top of the longest hill of your life</b>.</p>
+<h3>What you can actually do now</h3>
+<ul><li>Start the habit with a gullak or bank account — the amount doesn't matter, the habit does.</li>
+<li>Learn how investing works (Module 4 + Bazaar Bull game).</li>
+<li>At 18, you can explore SIPs in mutual funds starting at ₹100–₹500/month.</li></ul>
+<div class="tip">💡 The best time to plant a tree was 20 years ago. The second best time is today — and you have MORE time than anyone older than you.</div>`,
+  hi:`<p>मिलिए आशा और विक्रम से। दोनों एक जैसी बचत करते हैं — रोज़ ₹10, यानी महीने का लगभग ₹300 — और उसे वहाँ लगाते हैं जहाँ वह सालाना लगभग 12% बढ़ता है (लंबे समय में भारतीय इक्विटी म्यूचुअल फ़ंड का औसत लगभग इतना रहा है; गारंटी नहीं)।</p>
+<h3>फ़र्क़ सिर्फ़ एक: शुरुआत कब</h3>
+<ul>
+<li><b>आशा 15 साल की उम्र में शुरू करती है।</b> 45 की उम्र तक उसका रोज़ का ₹10 बन जाता है लगभग <b>₹10.5 लाख</b> — जबकि उसने अपने सिर्फ़ ₹1.08 लाख डाले।</li>
+<li><b>विक्रम 30 पर शुरू करता है।</b> 45 तक वही आदत उसे देती है लगभग <b>₹1.5 लाख</b>।</li>
+</ul>
+<p>पैसा वही। अनुशासन वही। आशा के पास क़रीब <b>7 गुना ज़्यादा</b> — क्योंकि उसके पैसे को बढ़ने का ज़्यादा समय मिला।</p>
+<h3>समय क्यों जीतता है</h3>
+<p>चक्रवृद्धि पहाड़ी से लुढ़कते बर्फ़ के गोले जैसी है। शुरू के सालों में मुश्किल से बढ़ती है। फिर अपना वज़न ख़ुद बढ़ाने लगती है। सबसे लंबी पहाड़ी हमेशा जीतती है, और छात्र होने के नाते <b>आप अपनी ज़िंदगी की सबसे लंबी पहाड़ी की चोटी पर खड़े हो</b>।</p>
+<h3>अभी आप क्या कर सकते हो</h3>
+<ul><li>गुल्लक या बैंक खाते से आदत शुरू करो — रक़म नहीं, आदत मायने रखती है।</li>
+<li>निवेश कैसे काम करता है, सीखो (मॉड्यूल 4 + बाज़ार बुल गेम)।</li>
+<li>18 की उम्र पर ₹100–₹500/महीने से म्यूचुअल फ़ंड SIP देख सकते हो।</li></ul>
+<div class="tip">💡 पेड़ लगाने का सबसे अच्छा समय 20 साल पहले था। दूसरा सबसे अच्छा समय आज है — और आपके पास हर बड़े से <b>ज़्यादा</b> समय है।</div>`}
+}
+];
+
+/* ============ ABOUT ============ */
+const ABOUT = {
+en:`<p><b>Compoundry</b> is a free financial literacy platform for school students in India. We believe every student — no matter their background — deserves to understand how money works: how to save it, grow it, and protect it.</p>
+<p>Money skills are rarely taught in school, yet they shape every adult life. Our short courses, practical articles and games are written in simple English and Hindi, designed to work on any phone, and will always be free.</p>
+<h3>What we cover</h3>
+<ul><li>Money basics: needs, wants, and earning</li><li>Saving, banking and digital payments (UPI)</li><li>Budgeting and smart spending</li><li>Investing, compounding, and avoiding scams</li></ul>
+<p><i>Compoundry is for education only and does not provide financial advice. Investment values can go down as well as up.</i></p>`,
+hi:`<p><b>Compoundry</b> भारत के स्कूली छात्रों के लिए एक मुफ़्त वित्तीय साक्षरता मंच है। हमारा मानना है कि हर छात्र — चाहे उसकी पृष्ठभूमि कुछ भी हो — यह समझने का हक़दार है कि पैसा कैसे काम करता है: उसे बचाना, बढ़ाना और सुरक्षित रखना।</p>
+<p>पैसों की समझ स्कूल में शायद ही सिखाई जाती है, जबकि यह हर वयस्क ज़िंदगी को आकार देती है। हमारे छोटे कोर्स, काम के लेख और गेम्स आसान अंग्रेज़ी और हिंदी में हैं, हर फ़ोन पर चलते हैं, और हमेशा मुफ़्त रहेंगे।</p>
+<h3>हम क्या सिखाते हैं</h3>
+<ul><li>पैसे की बुनियाद: ज़रूरतें, इच्छाएँ और कमाई</li><li>बचत, बैंकिंग और डिजिटल भुगतान (UPI)</li><li>बजट और समझदारी से खर्च</li><li>निवेश, चक्रवृद्धि और धोखों से बचाव</li></ul>
+<p><i>Compoundry सिर्फ़ शिक्षा के लिए है और वित्तीय सलाह नहीं देता। निवेश का मूल्य घट भी सकता है, बढ़ भी सकता है।</i></p>`
+};
+
+/* ============ GAME DATA ============ */
+const STOCKS = [
+ { id:"chai",  name:{en:"Chaiwala Express ☕", hi:"चायवाला एक्सप्रेस ☕"}, price:50,  vol:0.06 },
+ { id:"cycle", name:{en:"Bharat Cycles 🚲",   hi:"भारत साइकिल्स 🚲"},    price:120, vol:0.04 },
+ { id:"solar", name:{en:"Surya Solar ⚡",     hi:"सूर्या सोलर ⚡"},       price:200, vol:0.10 },
+ { id:"masala",name:{en:"Masala Magic 🌶️",   hi:"मसाला मैजिक 🌶️"},      price:80,  vol:0.05 },
+ { id:"tech",  name:{en:"Desi Tech Apps 📱",  hi:"देसी टेक ऐप्स 📱"},     price:150, vol:0.12 }
+];
+const STOCK_NEWS = [
+ { id:"chai",  dir:1,  text:{en:"Monsoon arrives! Hot chai sales soar at Chaiwala Express.", hi:"मानसून आ गया! चायवाला एक्सप्रेस की गरम चाय की बिक्री उछली।"} },
+ { id:"chai",  dir:-1, text:{en:"Heatwave week — fewer people buying hot chai.", hi:"लू का हफ़्ता — गरम चाय कम बिक रही है।"} },
+ { id:"cycle", dir:1,  text:{en:"Government announces cycle scheme for school students!", hi:"सरकार ने स्कूली छात्रों के लिए साइकिल योजना घोषित की!"} },
+ { id:"cycle", dir:-1, text:{en:"Steel prices rise; Bharat Cycles' costs go up.", hi:"स्टील महँगा हुआ; भारत साइकिल्स की लागत बढ़ी।"} },
+ { id:"solar", dir:1,  text:{en:"New solar subsidy announced — Surya Solar orders flood in!", hi:"नई सोलर सब्सिडी घोषित — सूर्या सोलर के ऑर्डर की बाढ़!"} },
+ { id:"solar", dir:-1, text:{en:"Cloudy quarter: solar panel installations slow down.", hi:"बादलों भरी तिमाही: सोलर पैनल लगना धीमा हुआ।"} },
+ { id:"masala",dir:1,  text:{en:"Masala Magic wins big export order to Dubai!", hi:"मसाला मैजिक को दुबई से बड़ा निर्यात ऑर्डर मिला!"} },
+ { id:"masala",dir:-1, text:{en:"Poor chilli harvest raises Masala Magic's costs.", hi:"मिर्च की ख़राब फ़सल से मसाला मैजिक की लागत बढ़ी।"} },
+ { id:"tech",  dir:1,  text:{en:"Desi Tech's new app crosses 1 crore downloads!", hi:"देसी टेक के नए ऐप के 1 करोड़ डाउनलोड पार!"} },
+ { id:"tech",  dir:-1, text:{en:"Bug in Desi Tech app upsets users; ratings fall.", hi:"देसी टेक ऐप में बग से यूज़र नाराज़; रेटिंग गिरी।"} }
+];
+
+const BUDGET_EVENTS = [
+ { title:{en:"Street food Friday 🥘", hi:"स्ट्रीट फ़ूड शुक्रवार 🥘"},
+   desc:{en:"Friends are going for pani puri and chaat after school.", hi:"दोस्त स्कूल के बाद पानी पूरी और चाट खाने जा रहे हैं।"},
+   choices:[
+    { t:{en:"Join the full feast (₹60)", hi:"पूरी दावत में शामिल हो (₹60)"}, cost:60, hap:15 },
+    { t:{en:"Just one plate of pani puri (₹20)", hi:"सिर्फ़ एक प्लेट पानी पूरी (₹20)"}, cost:20, hap:8 },
+    { t:{en:"Skip it, eat at home (₹0)", hi:"छोड़ो, घर पर खाओ (₹0)"}, cost:0, hap:-5 }
+   ]},
+ { title:{en:"Notebook emergency 📓", hi:"कॉपी की इमरजेंसी 📓"},
+   desc:{en:"Your science notebook is full. You need a new one for tomorrow's class.", hi:"आपकी विज्ञान की कॉपी भर गई है। कल की क्लास के लिए नई चाहिए।"},
+   choices:[
+    { t:{en:"Buy the fancy one (₹50)", hi:"फ़ैंसी वाली लो (₹50)"}, cost:50, hap:5 },
+    { t:{en:"Buy the simple one (₹25)", hi:"सादी वाली लो (₹25)"}, cost:25, hap:2 },
+    { t:{en:"Reuse pages from an old copy (₹0)", hi:"पुरानी कॉपी के पन्ने इस्तेमाल करो (₹0)"}, cost:0, hap:-3 }
+   ]},
+ { title:{en:"Cricket match 🏏", hi:"क्रिकेट मैच 🏏"},
+   desc:{en:"The colony team needs ₹30 from each player for a new ball and tape.", hi:"कॉलोनी की टीम को नई बॉल और टेप के लिए हर खिलाड़ी से ₹30 चाहिए।"},
+   choices:[
+    { t:{en:"Pay your share and play (₹30)", hi:"हिस्सा दो और खेलो (₹30)"}, cost:30, hap:12 },
+    { t:{en:"Watch from the side (₹0)", hi:"किनारे से देखो (₹0)"}, cost:0, hap:-4 }
+   ]},
+ { title:{en:"Friend's birthday 🎂", hi:"दोस्त का जन्मदिन 🎂"},
+   desc:{en:"Your best friend's birthday is this week. A gift would be nice.", hi:"इस हफ़्ते आपके सबसे अच्छे दोस्त का जन्मदिन है। तोहफ़ा अच्छा रहेगा।"},
+   choices:[
+    { t:{en:"Buy a nice gift (₹80)", hi:"अच्छा तोहफ़ा लो (₹80)"}, cost:80, hap:12 },
+    { t:{en:"Make a handmade card (₹10)", hi:"हाथ से कार्ड बनाओ (₹10)"}, cost:10, hap:10 },
+    { t:{en:"Just wish them (₹0)", hi:"सिर्फ़ विश करो (₹0)"}, cost:0, hap:-2 }
+   ]},
+ { title:{en:"Mobile data pack 📶", hi:"मोबाइल डेटा पैक 📶"},
+   desc:{en:"Your data is over. There's a school project video you need to watch.", hi:"डेटा ख़त्म। स्कूल प्रोजेक्ट का एक वीडियो देखना ज़रूरी है।"},
+   choices:[
+    { t:{en:"Big pack with extra for games (₹49)", hi:"गेम्स के लिए भी बड़ा पैक (₹49)"}, cost:49, hap:10 },
+    { t:{en:"Small pack, just for the project (₹19)", hi:"छोटा पैक, सिर्फ़ प्रोजेक्ट के लिए (₹19)"}, cost:19, hap:4 },
+    { t:{en:"Use free school/library wifi (₹0)", hi:"स्कूल/लाइब्रेरी का मुफ़्त वाईफ़ाई (₹0)"}, cost:0, hap:0 }
+   ]},
+ { title:{en:"Mela in town! 🎡", hi:"शहर में मेला! 🎡"},
+   desc:{en:"A fair has come to town — rides, games and jalebi everywhere.", hi:"शहर में मेला आया है — झूले, खेल और हर तरफ़ जलेबी।"},
+   choices:[
+    { t:{en:"Rides + jalebi + games (₹90)", hi:"झूले + जलेबी + खेल (₹90)"}, cost:90, hap:18 },
+    { t:{en:"One ride and a jalebi (₹40)", hi:"एक झूला और एक जलेबी (₹40)"}, cost:40, hap:10 },
+    { t:{en:"Walk around for free (₹0)", hi:"मुफ़्त में घूमो (₹0)"}, cost:0, hap:3 }
+   ]},
+ { title:{en:"Little sister's pencil box 🖍️", hi:"छोटी बहन का पेंसिल बॉक्स 🖍️"},
+   desc:{en:"Your little sister lost her pencil box and is upset.", hi:"छोटी बहन का पेंसिल बॉक्स खो गया और वह उदास है।"},
+   choices:[
+    { t:{en:"Buy her a new one (₹35)", hi:"उसे नया दिला दो (₹35)"}, cost:35, hap:14 },
+    { t:{en:"Give her your spare pencils (₹0)", hi:"अपनी फ़ालतू पेंसिलें दे दो (₹0)"}, cost:0, hap:6 }
+   ]},
+ { title:{en:"Exam stationery 📝", hi:"परीक्षा की स्टेशनरी 📝"},
+   desc:{en:"Exams next week — you need a new pen and a geometry box item.", hi:"अगले हफ़्ते परीक्षा — नया पेन और ज्यामिति बॉक्स की चीज़ चाहिए।"},
+   choices:[
+    { t:{en:"Buy good quality (₹45)", hi:"अच्छी क्वालिटी लो (₹45)"}, cost:45, hap:6 },
+    { t:{en:"Buy basic ones (₹20)", hi:"साधारण वाली लो (₹20)"}, cost:20, hap:3 },
+    { t:{en:"Borrow from a friend (₹0)", hi:"दोस्त से उधार लो (₹0)"}, cost:0, hap:-4 }
+   ]}
+];
+</script>
+
+<script>
+/* =====================================================
+   APP LOGIC — you normally won't need to edit below here.
+   ===================================================== */
+let LANG = 'en';
+try { LANG = localStorage.getItem('compoundry-lang') || 'en'; } catch(e){}
+const t = key => UI[LANG][key] || UI.en[key] || key;
+const rupee = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+/* ---- progress (saved on the student's device) ---- */
+function getProgress(){ try { return JSON.parse(localStorage.getItem('compoundry-progress')||'{}'); } catch(e){ return {}; } }
+function saveProgress(p){ try { localStorage.setItem('compoundry-progress', JSON.stringify(p)); } catch(e){} }
+function markLessonDone(mid, li){ const p=getProgress(); p[mid]=p[mid]||{lessons:[],quiz:0}; if(!p[mid].lessons.includes(li)) p[mid].lessons.push(li); saveProgress(p); }
+function markQuizScore(mid, score){ const p=getProgress(); p[mid]=p[mid]||{lessons:[],quiz:0}; p[mid].quiz=Math.max(p[mid].quiz,score); saveProgress(p); }
+
+/* ---- language ---- */
+function setLang(l){
+  LANG = l;
+  try { localStorage.setItem('compoundry-lang', l); } catch(e){}
+  document.getElementById('langEn').classList.toggle('active', l==='en');
+  document.getElementById('langHi').classList.toggle('active', l==='hi');
+  document.documentElement.lang = l;
+  renderAll();
+}
+
+/* ---- navigation ---- */
+const PAGES = ['home','courses','articles','games','about'];
+let currentPage = 'home';
+function showPage(p){
+  currentPage = p;
+  PAGES.forEach(x => document.getElementById('page-'+x).classList.toggle('visible', x===p));
+  renderNav();
+  if(p==='courses') showCoursesHome();
+  if(p==='articles') showArticlesHome();
+  if(p==='games') showGamesHome();
+  window.scrollTo({top:0});
+}
+function renderNav(){
+  const links = [['home','navHome'],['courses','navCourses'],['articles','navArticles'],['games','navGames'],['about','navAbout']];
+  document.getElementById('navLinks').innerHTML = links.map(([p,k]) =>
+    `<button class="${p===currentPage?'active':''}" onclick="showPage('${p}')">${t(k)}</button>`).join('');
+}
+
+/* ---- static text ---- */
+function renderStaticText(){
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = t(el.getAttribute('data-t')); });
+  document.getElementById('aboutBody').innerHTML = ABOUT[LANG];
+}
+
+/* ---- home cards ---- */
+function renderHomeCards(){
+  document.getElementById('homeCards').innerHTML = MODULES.map((m,i) => `
+    <div class="card clickable" onclick="showPage('courses');openModule(${i})">
+      <div style="font-size:1.8rem">${m.icon}</div>
+      <h3>${m.title[LANG]}</h3>
+      <p class="meta">${m.desc[LANG]}</p>
+    </div>`).join('');
+}
+
+/* ---- compound hero counter ---- */
+function animateCompound(){
+  // ₹10/day for 10 years at 12% annual, monthly compounding ≈ ₹70,000+
+  const target = 70090, el = document.getElementById('compoundCounter');
+  let cur = 0; const step = target/80;
+  const tick = () => { cur = Math.min(target, cur+step); el.textContent = rupee(cur); if(cur<target) requestAnimationFrame(tick); };
+  tick();
+}
+
+/* ================= COURSES ================= */
+function showCoursesHome(){
+  document.getElementById('coursesHome').style.display='block';
+  document.getElementById('moduleView').style.display='none';
+  document.getElementById('lessonView').style.display='none';
+  const p = getProgress();
+  document.getElementById('moduleGrid').innerHTML = MODULES.map((m,i)=>{
+    const done = (p[m.id]?.lessons?.length||0);
+    const pct = Math.round(done / m.lessons.length * 100);
+    return `<div class="card clickable" onclick="openModule(${i})">
+      <span class="badge">${t('quiz')} ${p[m.id]?.quiz ? '★ '+p[m.id].quiz+'/'+m.quiz.length : ''} · ${m.lessons.length} ${t('lessons')}</span>
+      <div style="font-size:1.8rem">${m.icon}</div>
+      <h3>${i+1}. ${m.title[LANG]}</h3>
+      <p class="meta">${m.desc[LANG]}</p>
+      <div class="progress-bar"><div style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+function openModule(i){
+  const m = MODULES[i], p = getProgress();
+  document.getElementById('coursesHome').style.display='none';
+  document.getElementById('lessonView').style.display='none';
+  const mv = document.getElementById('moduleView');
+  mv.style.display='block';
+  mv.innerHTML = `
+    <button class="back-link" onclick="showCoursesHome()">${t('backToCourses')}</button>
+    <h2 class="section-title">${m.icon} ${m.title[LANG]}</h2>
+    <p class="section-sub">${m.desc[LANG]}</p>
+    <div class="pill-list">
+      ${m.lessons.map((l,li)=>{
+        const done = p[m.id]?.lessons?.includes(li);
+        return `<button class="pill-item ${done?'done':''}" onclick="openLesson(${i},${li})">
+          <span class="num">${li+1}</span><span>${l.title[LANG]}</span>${done?'<span class="check">✓</span>':''}
+        </button>`;}).join('')}
+      <button class="pill-item" onclick="openQuiz(${i})">
+        <span class="num" style="background:var(--marigold-soft);color:#9a6406">?</span>
+        <span><b>${t('takeQuiz')}</b></span>
+        ${p[m.id]?.quiz ? `<span class="check">★ ${p[m.id].quiz}/${m.quiz.length}</span>`:''}
+      </button>
+    </div>`;
+}
+function openLesson(mi, li){
+  const m = MODULES[mi], l = m.lessons[li];
+  document.getElementById('moduleView').style.display='none';
+  const lv = document.getElementById('lessonView');
+  lv.style.display='block';
+  const isLast = li === m.lessons.length-1;
+  lv.innerHTML = `
+    <button class="back-link" onclick="openModule(${mi});document.getElementById('moduleView').scrollIntoView()">${t('backToModule')}</button>
+    <span class="badge">${m.title[LANG]} · ${li+1}/${m.lessons.length}</span>
+    <h2 class="section-title">${l.title[LANG]}</h2>
+    <div class="lesson-body">${l.body[LANG]}</div>
+    <div class="lesson-nav">
+      <button class="btn btn-primary" onclick="markLessonDone('${m.id}',${li}); ${isLast?`openQuiz(${mi})`:`openLesson(${mi},${li+1})`}">
+        ${isLast ? t('takeQuiz') : t('nextLesson')}
+      </button>
+    </div>`;
+  window.scrollTo({top:0});
+}
+function openQuiz(mi){
+  const m = MODULES[mi];
+  document.getElementById('moduleView').style.display='none';
+  const lv = document.getElementById('lessonView');
+  lv.style.display='block';
+  let answered = 0, score = 0;
+  lv.innerHTML = `
+    <button class="back-link" onclick="openModule(${mi})">${t('backToModule')}</button>
+    <span class="badge gold">${t('quiz')}</span>
+    <h2 class="section-title">${m.icon} ${m.title[LANG]}</h2>
+    <div id="quizArea">${m.quiz.map((q,qi)=>`
+      <div class="quiz-q">${qi+1}. ${q.q[LANG]}</div>
+      <div id="q${qi}">${q.opts[LANG].map((o,oi)=>
+        `<button class="quiz-opt" onclick="answerQuiz(${mi},${qi},${oi},this)">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb${qi}"></div>`).join('')}
+    </div>
+    <div id="quizResult"></div>`;
+  window._quiz = { answered:0, score:0, total:m.quiz.length, mid:m.id };
+  window.scrollTo({top:0});
+}
+function answerQuiz(mi, qi, oi, btn){
+  const m = MODULES[mi], q = m.quiz[qi];
+  const box = document.getElementById('q'+qi);
+  if(box.dataset.done) return;
+  box.dataset.done = '1';
+  const opts = box.querySelectorAll('.quiz-opt');
+  opts.forEach(o=>o.disabled=true);
+  opts[q.a].classList.add('correct');
+  const fb = document.getElementById('fb'+qi);
+  if(oi === q.a){ window._quiz.score++; fb.textContent = t('correct'); fb.className='quiz-feedback good'; }
+  else { btn.classList.add('wrong'); fb.textContent = t('incorrect'); fb.className='quiz-feedback bad'; }
+  window._quiz.answered++;
+  if(window._quiz.answered === window._quiz.total){
+    markQuizScore(window._quiz.mid, window._quiz.score);
+    document.getElementById('quizResult').innerHTML = `
+      <div class="score-banner">
+        <div>${t('quizDone')}</div>
+        <div class="big">${t('yourScore')}: ${window._quiz.score}/${window._quiz.total}</div>
+        <button class="btn btn-primary" onclick="openQuiz(${mi})" style="margin-top:.5rem">${t('retakeQuiz')}</button>
+        <button class="btn btn-secondary" onclick="showCoursesHome()" style="margin-top:.5rem">${t('backToCourses')}</button>
+      </div>`;
+  }
+}
+
+/* ================= ARTICLES ================= */
+function showArticlesHome(){
+  document.getElementById('articlesHome').style.display='block';
+  document.getElementById('articleView').style.display='none';
+  document.getElementById('articleGrid').innerHTML = ARTICLES.map((a,i)=>`
+    <div class="card clickable" onclick="openArticle(${i})">
+      <div style="font-size:1.8rem">${a.icon}</div>
+      <h3>${a.title[LANG]}</h3>
+      <p class="meta">${a.teaser[LANG]}</p>
+      <span class="badge gold">${a.mins} ${t('minRead')}</span>
+    </div>`).join('');
+}
+function openArticle(i){
+  const a = ARTICLES[i];
+  document.getElementById('articlesHome').style.display='none';
+  const av = document.getElementById('articleView');
+  av.style.display='block';
+  av.innerHTML = `
+    <button class="back-link" onclick="showArticlesHome()">${t('backToArticles')}</button>
+    <h2>${a.icon} ${a.title[LANG]}</h2>
+    <div class="meta">${a.mins} ${t('minRead')}</div>
+    ${a.body[LANG]}`;
+  window.scrollTo({top:0});
+}
+
+/* ================= GAMES HOME ================= */
+function showGamesHome(){
+  document.getElementById('gamesHome').style.display='block';
+  document.getElementById('stockGame').style.display='none';
+  document.getElementById('budgetGame').style.display='none';
+  const games = [
+    { icon:"🐂", title:{en:"Bazaar Bull", hi:"बाज़ार बुल"},
+      desc:{en:"Trade shares of 5 desi companies with ₹10,000 virtual money over 30 days. Can you beat the market?", hi:"30 दिनों में ₹10,000 के वर्चुअल पैसे से 5 देसी कंपनियों के शेयरों में ट्रेड करो। क्या तुम बाज़ार को हरा सकते हो?"},
+      fn:"startStockGame()" },
+    { icon:"🦸", title:{en:"Pocket Money Hero", hi:"पॉकेट मनी हीरो"},
+      desc:{en:"4 weeks, ₹200 a week, and life keeps testing you. Save ₹400 without becoming the most boring kid in class!", hi:"4 हफ़्ते, हर हफ़्ते ₹200, और ज़िंदगी के इम्तिहान। ₹400 बचाओ — पर क्लास के सबसे बोरिंग बच्चे बने बिना!"},
+      fn:"startBudgetGame()" }
+  ];
+  document.getElementById('gameGrid').innerHTML = games.map(g=>`
+    <div class="card clickable" onclick="${g.fn}">
+      <div style="font-size:2.2rem">${g.icon}</div>
+      <h3>${g.title[LANG]}</h3>
+      <p class="meta">${g.desc[LANG]}</p>
+      <button class="btn btn-primary" style="margin-top:.75rem">${t('playNow')}</button>
+    </div>`).join('');
+}
+
+/* ================= GAME 1: BAZAAR BULL ================= */
+let SG = null;
+function startStockGame(){
+  document.getElementById('gamesHome').style.display='none';
+  document.getElementById('budgetGame').style.display='none';
+  document.getElementById('stockGame').style.display='block';
+  SG = {
+    day:1, cash:10000, maxDay:30,
+    stocks: STOCKS.map(s=>({...s, price:s.price, owned:0, prev:s.price})),
+    news:null
+  };
+  renderStockGame();
+}
+function stockStep(){
+  SG.day++;
+  SG.news = null;
+  // maybe a news event (40% chance)
+  if(Math.random() < 0.4){
+    const n = STOCK_NEWS[Math.floor(Math.random()*STOCK_NEWS.length)];
+    SG.news = n;
+    const st = SG.stocks.find(s=>s.id===n.id);
+    st._newsPush = n.dir * (0.08 + Math.random()*0.10);
+  }
+  SG.stocks.forEach(s=>{
+    s.prev = s.price;
+    let change = (Math.random()*2-1) * s.vol + (s._newsPush||0);
+    s._newsPush = 0;
+    s.price = Math.max(5, s.price * (1+change));
+  });
+  renderStockGame();
+}
+function buyStock(i){ const s=SG.stocks[i]; if(SG.cash>=s.price){ SG.cash-=s.price; s.owned++; renderStockGame(); } }
+function sellStock(i){ const s=SG.stocks[i]; if(s.owned>0){ SG.cash+=s.price; s.owned--; renderStockGame(); } }
+function renderStockGame(){
+  const el = document.getElementById('stockGame');
+  const holdings = SG.stocks.reduce((sum,s)=>sum+s.owned*s.price,0);
+  const total = SG.cash + holdings;
+  const over = SG.day >= SG.maxDay;
+  el.innerHTML = `
+    <button class="back-link" onclick="showGamesHome()">${t('backToGames')}</button>
+    <h2 class="section-title">🐂 ${LANG==='hi'?'बाज़ार बुल':'Bazaar Bull'}</h2>
+    <p class="section-sub">${t('stockIntro')}</p>
+    <div class="game-stats">
+      <div class="stat"><div class="label">${t('day')}</div><div class="value">${SG.day}/${SG.maxDay}</div></div>
+      <div class="stat"><div class="label">${t('cash')}</div><div class="value">${rupee(SG.cash)}</div></div>
+      <div class="stat"><div class="label">${t('portfolio')}</div><div class="value">${rupee(holdings)}</div></div>
+      <div class="stat"><div class="label">${t('total')}</div><div class="value ${total>=10000?'up':'down'}">${rupee(total)}</div></div>
+    </div>
+    ${SG.news ? `<div class="news-box">📰 ${SG.news.text[LANG]}</div>` : ''}
+    ${over ? `
+      <div class="game-over">
+        <h3>${t('stockEnd')}</h3>
+        <p>${t('startedWith')} ${LANG==='hi'?'आपकी कुल संपत्ति':'Your final worth'}: <b>${rupee(total)}</b>
+        (${total>=10000?'+':''}${rupee(total-10000)})</p>
+        <p style="font-size:2rem">${total>=12000?'🏆':(total>=10000?'😊':'📚')}</p>
+        <button class="btn btn-primary" onclick="startStockGame()">${t('playAgain')}</button>
+      </div>` : `
+      <div style="overflow-x:auto"><table>
+        <tr><th>${t('company')}</th><th>${t('price')}</th><th>${t('owned')}</th><th></th></tr>
+        ${SG.stocks.map((s,i)=>{
+          const d = s.price - s.prev;
+          return `<tr>
+            <td>${s.name[LANG]}</td>
+            <td>${rupee(s.price)} <span class="delta ${d>=0?'up':'down'}">${d>=0?'▲':'▼'}${Math.abs(d).toFixed(0)}</span></td>
+            <td>${s.owned}</td>
+            <td><button class="small-btn buy-btn" ${SG.cash<s.price?'disabled':''} onclick="buyStock(${i})">${t('buy')}</button>
+                <button class="small-btn sell-btn" ${s.owned===0?'disabled':''} onclick="sellStock(${i})">${t('sell')}</button></td>
+          </tr>`;}).join('')}
+      </table></div>
+      <div class="lesson-nav"><button class="btn btn-primary" onclick="stockStep()">${t('nextDay')}</button></div>
+    `}`;
+}
+
+/* ================= GAME 2: POCKET MONEY HERO ================= */
+let BG = null;
+function startBudgetGame(){
+  document.getElementById('gamesHome').style.display='none';
+  document.getElementById('stockGame').style.display='none';
+  document.getElementById('budgetGame').style.display='block';
+  const shuffled = [...BUDGET_EVENTS].sort(()=>Math.random()-0.5);
+  BG = { week:1, money:200, happiness:50, events:shuffled, evIndex:0, eventsThisWeek:0 };
+  renderBudgetGame();
+}
+function budgetChoose(ci){
+  const ev = BG.events[BG.evIndex];
+  const c = ev.choices[ci];
+  if(c.cost > BG.money) return; // can't afford
+  BG.money -= c.cost;
+  BG.happiness = Math.max(0, Math.min(100, BG.happiness + c.hap));
+  BG.evIndex++;
+  BG.eventsThisWeek++;
+  if(BG.eventsThisWeek >= 2){
+    BG.week++;
+    BG.eventsThisWeek = 0;
+    if(BG.week <= 4) BG.money += 200;
+  }
+  renderBudgetGame();
+}
+function renderBudgetGame(){
+  const el = document.getElementById('budgetGame');
+  const over = BG.week > 4 || BG.evIndex >= BG.events.length;
+  let html = `
+    <button class="back-link" onclick="showGamesHome()">${t('backToGames')}</button>
+    <h2 class="section-title">🦸 ${LANG==='hi'?'पॉकेट मनी हीरो':'Pocket Money Hero'}</h2>
+    <p class="section-sub">${t('budgetIntro')}<br><b>${t('goal')}</b></p>
+    <div class="game-stats">
+      <div class="stat"><div class="label">${t('week')}</div><div class="value">${Math.min(BG.week,4)}/4</div></div>
+      <div class="stat"><div class="label">${t('savings')}</div><div class="value ${BG.money>=400?'up':''}">${rupee(BG.money)}</div></div>
+      <div class="stat"><div class="label">${t('happiness')}</div><div class="value ${BG.happiness>30?'up':'down'}">${BG.happiness>=70?'😄':(BG.happiness>30?'🙂':'😟')} ${BG.happiness}</div></div>
+    </div>`;
+  if(over){
+    const win = BG.money >= 400 && BG.happiness > 30;
+    html += `<div class="game-over">
+      <h3>${win ? t('budgetWin') : t('budgetLose')}</h3>
+      <p>${t('finalSavings')}: <b>${rupee(BG.money)}</b> · ${t('finalHappiness')}: <b>${BG.happiness}</b></p>
+      <p>${win
+        ? (LANG==='hi'?'आपने मज़े भी किए और बचत भी की — यही असली स्किल है!':'You had fun AND saved — that\'s the real skill!')
+        : (BG.money<400
+            ? (LANG==='hi'?'बचत कम रह गई। अगली बार सस्ते विकल्प चुनकर देखो!':'Savings fell short. Try cheaper choices next time!')
+            : (LANG==='hi'?'बचत तो हुई पर खुशी बहुत गिर गई। पैसा जीने के लिए है — संतुलन बनाओ!':'You saved, but happiness dropped too low. Money is for living — find the balance!'))}</p>
+      <button class="btn btn-primary" onclick="startBudgetGame()">${t('playAgain')}</button>
+    </div>`;
+  } else {
+    const ev = BG.events[BG.evIndex];
+    html += `<div class="choice-card">
+      <h3>${ev.title[LANG]}</h3>
+      <p>${ev.desc[LANG]}</p>
+      ${ev.choices.map((c,ci)=>`<button class="choice-btn" ${c.cost>BG.money?'disabled style="opacity:.45"':''} onclick="budgetChoose(${ci})">${c.t[LANG]}</button>`).join('')}
+    </div>`;
+  }
+  el.innerHTML = html;
+}
+
+/* ---- boot ---- */
+function renderAll(){
+  renderStaticText();
+  renderNav();
+  renderHomeCards();
+  if(currentPage==='courses') showCoursesHome();
+  if(currentPage==='articles') showArticlesHome();
+  if(currentPage==='games') showGamesHome();
+}
+setLang(LANG);
+showPage('home');
+animateCompound();
+</script>
+
+</body>
+</html>
